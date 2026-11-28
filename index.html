@@ -1,40 +1,357 @@
-<!doctype html>
-<html lang="fa" dir="rtl">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#10121c"><meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png">
-<title>ماشین‌حساب بنفش</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Karimi AI Hub — One Place for Every AI Assistant</title>
+<meta name="description" content="Karimi AI Hub is a free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion — built by Shahim Jan Karimi, student at Badakhshan University.">
+<meta name="keywords" content="AI hub, Claude, ChatGPT, Gemini, Grok, Kimi, Notion, AI tools, Shahim Jan Karimi, Badakhshan University">
+<meta name="author" content="Shahim Jan Karimi">
+<link rel="canonical" href="https://shahimkarimi33-source.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Karimi AI Hub — One Place for Every AI Assistant">
+<meta property="og:description" content="A free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion.">
+<meta property="og:url" content="https://shahimkarimi33-source.github.io/">
+<meta property="og:image" content="https://shahimkarimi33-source.github.io/assets/IMG20260704131116.jpg">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Karimi AI Hub",
+  "url": "https://shahimkarimi33-source.github.io/",
+  "author": {
+    "@type": "Person",
+    "name": "Shahim Jan Karimi"
+  },
+  "description": "A free, one-tap launcher page linking to Claude, ChatGPT, Gemini, Grok, Kimi and Notion."
+}
+</script>
 <style>
-:root{color-scheme:dark;--bg:#10121c;--panel:#1a1d2b;--key:#252838;--muted:#9296ab;--purple:#7048e8;--light:#a78bfa}
-*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(ellipse at top,#292044 0%,var(--bg) 55%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#f4f4fa;display:flex;align-items:center;justify-content:center;padding:18px}
-.app{width:min(100%,390px);padding:20px;background:#10121ceF;border:1px solid #ffffff12;border-radius:28px;box-shadow:0 24px 80px #0007}
-.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,#a78bfa,#7048e8);display:grid;place-items:center;font-size:25px}.brand h1{font-size:17px;margin:0;letter-spacing:1px}.brand p{font-size:12px;color:#a5a8bd;margin:3px 0 0}
-.screen{background:var(--panel);border-radius:20px;padding:20px 17px;min-height:125px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;overflow:hidden;margin-bottom:16px}.history{font-size:13px;color:var(--muted);min-height:18px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.display{font-size:clamp(32px,10vw,43px);font-weight:500;text-align:left;direction:ltr;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
-.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.key{border:0;border-radius:16px;min-height:62px;background:var(--key);color:#f4f4fa;font-size:23px;font-weight:500;cursor:pointer;box-shadow:inset 0 1px #ffffff09;touch-action:manipulation;transition:transform .08s,filter .1s}.key:active{transform:scale(.96);filter:brightness(1.25)}.function{background:#383b4c;color:#ddddeb}.op{background:var(--purple);color:white}.equals{background:var(--light);color:#171226}.zero{grid-column:span 1}.foot{text-align:center;color:var(--muted);font-size:11px;margin-top:17px}
-</style></head>
-<body><main class="app">
-<header class="brand"><div class="logo">⌗</div><div><h1>CALCULATOR</h1><p>ماشین‌حساب هوشمند</p></div></header>
-<section class="screen" aria-live="polite"><div id="history" class="history">آماده محاسبه</div><div id="display" class="display">0</div></section>
-<section class="keys" id="keys">
-<button class="key function" data-action="clear">AC</button><button class="key function" data-action="sign">±</button><button class="key function" data-action="percent">%</button><button class="key op" data-op="÷">÷</button>
-<button class="key" data-num="7">7</button><button class="key" data-num="8">8</button><button class="key" data-num="9">9</button><button class="key op" data-op="×">×</button>
-<button class="key" data-num="4">4</button><button class="key" data-num="5">5</button><button class="key" data-num="6">6</button><button class="key op" data-op="−">−</button>
-<button class="key" data-num="1">1</button><button class="key" data-num="2">2</button><button class="key" data-num="3">3</button><button class="key op" data-op="+">+</button>
-<button class="key function" data-action="back">⌫</button><button class="key" data-num="0">0</button><button class="key" data-num=".">.</button><button class="key equals" data-action="equals">=</button>
-</section><div class="foot">سریع • ساده • همیشه در دسترس</div>
-</main>
+:root{
+  --bg:#f5f3ef;
+  --surface:#ffffff;
+  --fg:#17161a;
+  --muted:#6b6874;
+  --border:#e4e0d8;
+  --accent:#4b3df5;
+  --accent-fg:#ffffff;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121115;
+    --surface:#1b1a20;
+    --fg:#f2f1f5;
+    --muted:#9a97a3;
+    --border:#2c2a33;
+    --accent:#8b7dff;
+    --accent-fg:#121115;
+    color-scheme:dark;
+  }
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  padding:0 max(16px, env(safe-area-inset-left,0px)) 3rem max(16px, env(safe-area-inset-right,0px));
+}
+.wrap{max-width:560px;margin:0 auto;}
+header{padding-top:3rem;margin-bottom:2rem;}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 .5rem;
+}
+h1{font-family:var(--font-display);font-size:2.1rem;line-height:1.15;margin:0 0 .5rem;text-wrap:balance;}
+.sub{color:var(--muted);margin:0;font-size:1rem;max-width:42ch;}
+h2{font-family:var(--font-display);font-size:1.1rem;margin:2.2rem 0 1rem;}
+.list{display:flex;flex-direction:column;gap:.6rem;}
+.tool{
+  display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  text-decoration:none;color:var(--fg);transition:border-color .12s ease,transform .12s ease;
+}
+.tool:active{transform:scale(.98);}
+@media (hover:hover){.tool:hover{border-color:var(--accent);}}
+.mono{
+  flex:none;width:44px;height:44px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:600;font-size:1rem;color:#fff;
+}
+.body{flex:1;min-width:0;}
+.name{font-family:var(--font-display);font-weight:600;font-size:1.02rem;margin:0 0 .1rem;}
+.desc{margin:0;font-size:.82rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.arrow{flex:none;color:var(--muted);font-size:1.1rem;}
+.about{
+  margin-top:2.5rem;padding:1.4rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;
+  display:flex;gap:1.1rem;align-items:flex-start;
+}
+.avatar{
+  flex:none;width:68px;height:68px;border-radius:50%;
+  object-fit:cover;border:1px solid var(--border);
+}
+.about-text{min-width:0;}
+.about p{margin:0 0 .6rem;font-size:.92rem;line-height:1.6;color:var(--fg);}
+.about p:last-child{margin-bottom:0;}
+@media (max-width:360px){
+  .about{flex-direction:column;align-items:center;text-align:center;}
+}
+.contact{
+  margin-top:1rem;display:flex;flex-direction:column;gap:.5rem;
+}
+.contact a{
+  display:flex;align-items:center;gap:.6rem;
+  color:var(--fg);text-decoration:none;font-size:.9rem;
+  padding:.6rem .8rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);
+}
+.contact a:hover{border-color:var(--accent);}
+.contact .tag{
+  flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:var(--accent-fg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;
+}
+footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
+#authGate{
+  position:fixed;inset:0;z-index:50;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  padding:0 max(16px, env(safe-area-inset-left,0px)) 2rem max(16px, env(safe-area-inset-right,0px));
+}
+#authGate[hidden]{display:none;}
+.auth-card{
+  width:100%;max-width:380px;
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:1.8rem 1.5rem;
+}
+.auth-title{font-family:var(--font-display);font-size:1.4rem;margin:0 0 .3rem;}
+.auth-sub{color:var(--muted);font-size:.88rem;margin:0 0 1.3rem;}
+.auth-tabs{display:flex;gap:.4rem;margin-bottom:1.2rem;background:var(--bg);border-radius:10px;padding:4px;}
+.auth-tab{
+  flex:1;border:none;background:none;padding:.5rem;border-radius:8px;
+  font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--muted);
+}
+.auth-tab.active{background:var(--surface);color:var(--fg);}
+.auth-field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem;}
+.auth-field label{font-size:.78rem;color:var(--muted);}
+.auth-field input{
+  font-family:var(--font-body);font-size:.95rem;
+  padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--fg);
+}
+.auth-submit{
+  width:100%;padding:.75rem;border:none;border-radius:10px;
+  background:var(--accent);color:var(--accent-fg);
+  font-family:var(--font-body);font-weight:600;font-size:.95rem;
+  margin-top:.3rem;
+}
+.auth-submit:active{opacity:.85;}
+.auth-error{color:#d6485f;font-size:.82rem;margin:.6rem 0 0;min-height:1.1em;}
+.auth-loading{display:flex;align-items:center;justify-content:center;min-height:100vh;color:var(--muted);font-size:.9rem;}
+.signout-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:2.2rem;padding:.8rem 1rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;font-size:.85rem;
+}
+.signout-row span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.signout-btn{
+  flex:none;border:1px solid var(--border);background:none;color:var(--fg);
+  padding:.4rem .8rem;border-radius:8px;font-size:.8rem;font-family:var(--font-body);
+}
+</style>
+</head>
+<body>
+
+<div id="authGate" hidden>
+  <div class="auth-card">
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin">Log in</button>
+      <button type="button" class="auth-tab" id="tabSignup">Sign up</button>
+    </div>
+    <p class="auth-title" id="authTitle">Welcome back</p>
+    <p class="auth-sub" id="authSub">Log in to open Karimi AI Hub.</p>
+    <form id="authForm">
+      <div class="auth-field">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" required>
+      </div>
+      <div class="auth-field">
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+      </div>
+      <button type="submit" class="auth-submit" id="authSubmit">Log in</button>
+      <p class="auth-error" id="authError"></p>
+    </form>
+  </div>
+</div>
+
+<div id="authLoading" class="auth-loading">Loading…</div>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <p class="eyebrow">Karimi AI Hub</p>
+    <h1>Every AI assistant, one tap away</h1>
+    <p class="sub">A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer.</p>
+  </header>
+
+  <h2>Launch</h2>
+  <div class="list">
+    <a class="tool" href="https://claude.ai" target="_blank" rel="noopener">
+      <div class="mono" style="background:#d97757">C</div>
+      <div class="body"><p class="name">Claude</p><p class="desc">Anthropic · writing, research, code</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" href="https://chat.openai.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#10a37f">G</div>
+      <div class="body"><p class="name">ChatGPT</p><p class="desc">OpenAI · general assistant</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#4b73f0">G</div>
+      <div class="body"><p class="name">Gemini</p><p class="desc">Google · search-linked assistant</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" href="https://grok.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#1a1a1a">X</div>
+      <div class="body"><p class="name">Grok</p><p class="desc">xAI · real-time, X-integrated</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" href="https://kimi.moonshot.cn" target="_blank" rel="noopener">
+      <div class="mono" style="background:#2b2e8c">K</div>
+      <div class="body"><p class="name">Kimi</p><p class="desc">Moonshot AI · long-context chat</p></div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" href="https://notion.so" target="_blank" rel="noopener">
+      <div class="mono" style="background:#17161a">N</div>
+      <div class="body"><p class="name">Notion</p><p class="desc">Docs, notes &amp; AI workspace</p></div>
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+
+  <h2>About</h2>
+  <div class="about">
+    <img class="avatar" src="assets/IMG20260704131116.jpg" alt="Shahim Jan Karimi">
+    <div class="about-text">
+      <p><strong>Shahim Jan Karimi</strong> — student in the English Literature Department at Badakhshan University.</p>
+      <p>I built this page to keep the AI tools I rely on in one place, and to share it with anyone who wants the same shortcut.</p>
+      <p>Got feedback, a suggestion, or just want to say hi? Reach me directly:</p>
+      <div class="contact">
+        <a href="mailto:shahimkarimi33@gmail.com"><span class="tag">@</span> Email — shahimkarimi33@gmail.com</a>
+        <a href="tel:+93764167947"><span class="tag">☎</span> Call / WhatsApp — +93 764 167 947</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="signout-row">
+    <span id="userEmail"></span>
+    <button type="button" class="signout-btn" id="signOutBtn">Log out</button>
+  </div>
+
+  <footer>Made by Shahim Jan Karimi</footer>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
 <script>
-const $=id=>document.getElementById(id);let current='0',stored=null,op=null,fresh=false,history='';
-function fmt(n){if(n===null||!Number.isFinite(n))return 'خطا';return String(Number(n.toPrecision(11)))}
-function render(){$('display').textContent=current;$('history').textContent=history||(op?fmt(stored)+' '+op:'آماده محاسبه')}
-function enter(v){if(fresh||current==='خطا'){current=v==='.'?'0.':v;fresh=false}else if(v==='.'){if(!current.includes('.'))current+='.'}else current=current==='0'?v:(current.length<15?current+v:current);history='';render()}
-function calc(a,b,o){return o==='+'?a+b:o==='−'?a-b:o==='×'?a*b:o==='÷'?(b===0?null:a/b):b}
-function choose(o){let n=Number(current);if(!Number.isFinite(n))return;if(stored!==null&&op&&!fresh){stored=calc(stored,n,op);current=fmt(stored)}else stored=n;op=o;fresh=true;history='';render()}
-function equal(){if(stored===null||!op||current==='خطا')return;let a=stored,b=Number(current),o=op,r=calc(a,b,o);history=fmt(a)+' '+o+' '+fmt(b)+' =';current=fmt(r);stored=null;op=null;fresh=true;render()}
-function action(a){if(a==='clear'){current='0';stored=null;op=null;fresh=false;history=''}if(a==='back'){if(fresh||current==='خطا'){current='0';fresh=false}else current=current.length<=1||(current.length===2&&current[0]==='-')?'0':current.slice(0,-1)}if(a==='sign'&&current!=='0'&&current!=='خطا')current=current.startsWith('-')?current.slice(1):'-'+current;if(a==='percent'&&current!=='خطا'){current=fmt(Number(current)/100);fresh=true}if(a==='equals'){equal();return}render()}
-$('keys').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.num!==undefined)enter(b.dataset.num);else if(b.dataset.op)choose(b.dataset.op);else action(b.dataset.action)});
-document.addEventListener('keydown',e=>{if(/[0-9.]/.test(e.key)&&e.key.length===1)enter(e.key);else if(e.key==='+')choose('+');else if(e.key==='-')choose('−');else if(e.key==='*')choose('×');else if(e.key==='/'){e.preventDefault();choose('÷')}else if(e.key==='Enter'||e.key==='=')equal();else if(e.key==='Backspace')action('back');else if(e.key==='Escape')action('clear')});
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-</script></body></html>
+  const firebaseConfig = {
+    apiKey: "AIzaSyB7uE8UNykxLtCRKUearYZyCoSz_VLrTW8",
+    authDomain: "karimi-ai-hub.firebaseapp.com",
+    projectId: "karimi-ai-hub",
+    storageBucket: "karimi-ai-hub.firebasestorage.app",
+    messagingSenderId: "1012444383377",
+    appId: "1:1012444383377:web:ba6f3036541cdd028e9730",
+    measurementId: "G-0649RRBMW2"
+  };
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+
+  const authGate = document.getElementById('authGate');
+  const authLoading = document.getElementById('authLoading');
+  const app = document.getElementById('app');
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const authTitle = document.getElementById('authTitle');
+  const authSub = document.getElementById('authSub');
+  const authSubmit = document.getElementById('authSubmit');
+  const authForm = document.getElementById('authForm');
+  const authError = document.getElementById('authError');
+  const authEmail = document.getElementById('authEmail');
+  const authPassword = document.getElementById('authPassword');
+  const userEmail = document.getElementById('userEmail');
+  const signOutBtn = document.getElementById('signOutBtn');
+
+  let mode = 'login';
+
+  function setMode(next){
+    mode = next;
+    authError.textContent = '';
+    if(mode === 'login'){
+      tabLogin.classList.add('active');
+      tabSignup.classList.remove('active');
+      authTitle.textContent = 'Welcome back';
+      authSub.textContent = 'Log in to open Karimi AI Hub.';
+      authSubmit.textContent = 'Log in';
+      authPassword.setAttribute('autocomplete','current-password');
+    } else {
+      tabSignup.classList.add('active');
+      tabLogin.classList.remove('active');
+      authTitle.textContent = 'Create your account';
+      authSub.textContent = 'Sign up once to unlock Karimi AI Hub.';
+      authSubmit.textContent = 'Sign up';
+      authPassword.setAttribute('autocomplete','new-password');
+    }
+  }
+  tabLogin.addEventListener('click', ()=> setMode('login'));
+  tabSignup.addEventListener('click', ()=> setMode('signup'));
+
+  authForm.addEventListener('submit', function(e){
+    e.preventDefault();
+    authError.textContent = '';
+    authSubmit.disabled = true;
+    const email = authEmail.value.trim();
+    const pass = authPassword.value;
+    const action = mode === 'login'
+      ? auth.signInWithEmailAndPassword(email, pass)
+      : auth.createUserWithEmailAndPassword(email, pass);
+    action.catch(function(err){
+      authError.textContent = friendlyError(err.code);
+    }).finally(function(){
+      authSubmit.disabled = false;
+    });
+  });
+
+  function friendlyError(code){
+    switch(code){
+      case 'auth/email-already-in-use': return 'This email already has an account — try logging in instead.';
+      case 'auth/invalid-email': return 'That email address looks invalid.';
+      case 'auth/weak-password': return 'Password should be at least 6 characters.';
+      case 'auth/user-not-found':
+      case 'auth/wrong-password':
+      case 'auth/invalid-credential': return 'Incorrect email or password.';
+      default: return 'Something went wrong. Please try again.';
+    }
+  }
+
+  signOutBtn.addEventListener('click', function(){
+    auth.signOut();
+  });
+
+  auth.onAuthStateChanged(function(user){
+    authLoading.hidden = true;
+    if(user){
+      authGate.hidden = true;
+      app.hidden = false;
+      userEmail.textContent = user.email;
+    } else {
+      app.hidden = true;
+      authGate.hidden = false;
+    }
+  });
+</script>
+</body>
+</html>
