@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -7,7 +7,7 @@
 <meta name="description" content="Karimi AI Hub is a free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion — built by Shahim Jan Karimi.">
 <meta name="keywords" content="AI hub, Claude, ChatGPT, Gemini, Grok, Kimi, Notion, AI tools, Shahim Jan Karimi">
 <meta name="author" content="Shahim Jan Karimi">
-<link rel="canonical" href="https://shahimkarimi3333-source.github.io/">
+<link rel="canonical" href="https://shahimkarimi33-source.github.io/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Karimi AI Hub — One Place for Every AI Assistant">
 <meta property="og:description" content="A free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion.">
@@ -25,6 +25,7 @@
   --muted: #6b6874;
   --border: #e2ded6;
   --accent: #5b4df5;
+  --accent-soft: rgba(91,77,245,.12);
   --shadow: 0 4px 24px rgba(0,0,0,.06);
   --radius: 16px;
   --font: 'Inter', system-ui, -apple-system, sans-serif;
@@ -36,6 +37,7 @@
   --muted: #9b98a5;
   --border: #2c2a34;
   --accent: #8b7dff;
+  --accent-soft: rgba(139,125,255,.15);
   --shadow: 0 4px 24px rgba(0,0,0,.3);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -43,7 +45,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font);
-  line-height: 1.55;
+  line-height: 1.5;
   min-height: 100vh;
   transition: background .25s, color .25s;
 }
@@ -96,36 +98,11 @@ body {
 }
 #authLoading[hidden] { display: none !important; }
 
-/* Top bar */
-.topbar {
-  display: flex; align-items: center; justify-content: space-between;
-  padding: 1.1rem 0 0;
-  gap: .6rem;
-}
-.lang-select {
-  appearance: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: .4rem .7rem;
-  font-size: .82rem;
-  color: var(--fg);
-  cursor: pointer;
-  outline: none;
-}
-.theme-btn {
-  width: 38px; height: 38px; border-radius: 11px;
-  border: 1px solid var(--border); background: var(--surface);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 1.05rem; transition: .15s;
-}
-.theme-btn:hover { border-color: var(--accent); }
-
 /* Header */
-header { padding: 1.6rem 0 1.6rem; text-align: center; }
+header { padding: 2.8rem 0 1.8rem; text-align: center; position: relative; }
 .logo {
   display: inline-flex; align-items: center; gap: .55rem;
-  font-weight: 700; font-size: 1.05rem; margin-bottom: 1rem;
+  font-weight: 700; font-size: 1.05rem; margin-bottom: 1.1rem;
   color: var(--fg);
 }
 .logo-icon {
@@ -134,20 +111,21 @@ header { padding: 1.6rem 0 1.6rem; text-align: center; }
   display: flex; align-items: center; justify-content: center;
   color: #fff; font-weight: 800; font-size: .95rem;
 }
-h1 { font-size: 1.8rem; font-weight: 750; line-height: 1.25; margin-bottom: .45rem; letter-spacing: -.02em; }
-.sub { color: var(--muted); font-size: .96rem; max-width: 36ch; margin: 0 auto; }
+h1 { font-size: 1.85rem; font-weight: 750; line-height: 1.2; margin-bottom: .5rem; letter-spacing: -.02em; }
+.sub { color: var(--muted); font-size: .98rem; max-width: 36ch; margin: 0 auto; }
 
-/* Visitor */
-.visitor-box {
-  display: inline-flex; align-items: center; gap: .4rem;
-  margin-top: 1rem; padding: .35rem .8rem;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 999px; font-size: .8rem; color: var(--muted);
+/* Theme toggle */
+.theme-btn {
+  position: absolute; top: 1.6rem; right: 0;
+  width: 40px; height: 40px; border-radius: 12px;
+  border: 1px solid var(--border); background: var(--surface);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 1.1rem; transition: .15s;
 }
-.visitor-box strong { color: var(--fg); }
+.theme-btn:hover { border-color: var(--accent); }
 
 /* Sections */
-section { margin-top: 2.3rem; }
+section { margin-top: 2.4rem; }
 .section-title {
   font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem;
   display: flex; align-items: center; gap: .5rem;
@@ -213,8 +191,10 @@ section { margin-top: 2.3rem; }
   font-size: .72rem; font-weight: 700; flex-shrink: 0;
 }
 
-/* Actions */
-.actions { display: flex; gap: .6rem; margin-top: 1.8rem; }
+/* Share + Signout */
+.actions {
+  display: flex; gap: .6rem; margin-top: 1.8rem;
+}
 .action-btn {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: .4rem;
   padding: .7rem; border: 1px solid var(--border); border-radius: 12px;
@@ -257,12 +237,6 @@ footer .update { margin-top: .3rem; font-size: .72rem; }
   .about { flex-direction: column; align-items: center; text-align: center; }
   .contact a { justify-content: center; }
 }
-
-/* RTL support */
-[dir="rtl"] .tool { flex-direction: row-reverse; }
-[dir="rtl"] .about { flex-direction: row-reverse; }
-[dir="rtl"] .signout-row { flex-direction: row-reverse; }
-[dir="rtl"] .topbar { flex-direction: row-reverse; }
 </style>
 </head>
 <body>
@@ -271,67 +245,50 @@ footer .update { margin-top: .3rem; font-size: .72rem; }
 <div id="authGate" hidden>
   <div class="auth-card">
     <div class="auth-tabs">
-      <button type="button" class="auth-tab active" id="tabLogin" data-i18n="login">Log in</button>
-      <button type="button" class="auth-tab" id="tabSignup" data-i18n="signup">Sign up</button>
+      <button type="button" class="auth-tab active" id="tabLogin">Log in</button>
+      <button type="button" class="auth-tab" id="tabSignup">Sign up</button>
     </div>
-    <p class="auth-title" id="authTitle" data-i18n="welcomeBack">Welcome back</p>
-    <p class="auth-sub" id="authSub" data-i18n="loginSub">Log in to open Karimi AI Hub.</p>
+    <p class="auth-title" id="authTitle">Welcome back</p>
+    <p class="auth-sub" id="authSub">Log in to open Karimi AI Hub.</p>
     <form id="authForm">
       <div class="auth-field">
-        <label for="authEmail" data-i18n="email">Email</label>
+        <label for="authEmail">Email</label>
         <input id="authEmail" type="email" autocomplete="email" required>
       </div>
       <div class="auth-field">
-        <label for="authPassword" data-i18n="password">Password</label>
+        <label for="authPassword">Password</label>
         <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
       </div>
-      <button type="submit" class="auth-submit" id="authSubmit" data-i18n="login">Log in</button>
+      <button type="submit" class="auth-submit" id="authSubmit">Log in</button>
       <p class="auth-error" id="authError"></p>
     </form>
   </div>
 </div>
 
 <div id="authLoading">
-  <span data-i18n="loading">Loading…</span>
+  <span>Loading…</span>
 </div>
 
 <!-- MAIN APP -->
 <div class="wrap" id="app" hidden>
-  <div class="topbar animate">
-    <select class="lang-select" id="langSelect">
-      <option value="fa">فارسی</option>
-      <option value="en">English</option>
-      <option value="ar">العربية</option>
-      <option value="tr">Türkçe</option>
-      <option value="zh">中文</option>
-      <option value="es">Español</option>
-      <option value="fr">Français</option>
-    </select>
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌓</button>
-  </div>
-
   <header class="animate">
+    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌓</button>
     <div class="logo">
       <div class="logo-icon">K</div>
       <span>Karimi AI Hub</span>
     </div>
-    <h1 data-i18n="headline">Every AI assistant,<br>one tap away</h1>
-    <p class="sub" data-i18n="sub">A free launcher for the AI tools I use every day — open any of them instantly.</p>
-    <div class="visitor-box">
-      <span>👁</span>
-      <span data-i18n="visits">Visits:</span>
-      <strong id="visitCount">—</strong>
-    </div>
+    <h1>Every AI assistant,<br>one tap away</h1>
+    <p class="sub">A free launcher for the AI tools I use every day — open any of them instantly.</p>
   </header>
 
   <section class="animate delay-1">
-    <h2 class="section-title">🚀 <span data-i18n="launch">Launch</span></h2>
+    <h2 class="section-title">🚀 Launch</h2>
     <div class="tools">
       <a class="tool" href="https://claude.ai" target="_blank" rel="noopener">
         <div class="tool-icon" style="background:#d97757">C</div>
         <div class="tool-body">
           <div class="tool-name">Claude</div>
-          <div class="tool-desc" data-i18n="claudeDesc">Anthropic · writing, research & code</div>
+          <div class="tool-desc">Anthropic · writing, research & code</div>
         </div>
         <span class="tool-arrow">↗</span>
       </a>
@@ -339,10 +296,221 @@ footer .update { margin-top: .3rem; font-size: .72rem; }
         <div class="tool-icon" style="background:#10a37f">G</div>
         <div class="tool-body">
           <div class="tool-name">ChatGPT</div>
-          <div class="tool-desc" data-i18n="chatgptDesc">OpenAI · general-purpose assistant</div>
+          <div class="tool-desc">OpenAI · general-purpose assistant</div>
         </div>
         <span class="tool-arrow">↗</span>
       </a>
       <a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener">
         <div class="tool-icon" style="background:#4b73f0">G</div>
-        <div class="tool-
+        <div class="tool-body">
+          <div class="tool-name">Gemini</div>
+          <div class="tool-desc">Google · search-powered AI</div>
+        </div>
+        <span class="tool-arrow">↗</span>
+      </a>
+      <a class="tool" href="https://grok.com" target="_blank" rel="noopener">
+        <div class="tool-icon" style="background:#1a1a1a">X</div>
+        <div class="tool-body">
+          <div class="tool-name">Grok</div>
+          <div class="tool-desc">xAI · real-time & witty</div>
+        </div>
+        <span class="tool-arrow">↗</span>
+      </a>
+      <a class="tool" href="https://kimi.moonshot.cn" target="_blank" rel="noopener">
+        <div class="tool-icon" style="background:#2b2e8c">K</div>
+        <div class="tool-body">
+          <div class="tool-name">Kimi</div>
+          <div class="tool-desc">Moonshot · long-context chat</div>
+        </div>
+        <span class="tool-arrow">↗</span>
+      </a>
+      <a class="tool" href="https://notion.so" target="_blank" rel="noopener">
+        <div class="tool-icon" style="background:#17161a">N</div>
+        <div class="tool-body">
+          <div class="tool-name">Notion</div>
+          <div class="tool-desc">Docs, notes & AI workspace</div>
+        </div>
+        <span class="tool-arrow">↗</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="animate delay-2">
+    <h2 class="section-title">✨ Why this hub?</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>One-tap access</h3>
+        <p>No more searching or typing long URLs. Just open and go.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📱</div>
+        <h3>Mobile first</h3>
+        <p>Designed to work perfectly on any phone or tablet.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔒</div>
+        <h3>Private login</h3>
+        <p>Only registered users can open the tools. Your list stays personal.</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🌙</div>
+        <h3>Dark mode</h3>
+        <p>Easy on the eyes day or night. Toggle anytime.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="animate delay-3">
+    <h2 class="section-title">👤 About</h2>
+    <div class="about">
+      <img class="avatar" src="assets/IMG20260704131116.jpg" alt="Shahim Jan Karimi">
+      <div class="about-text">
+        <p><strong>Shahim Jan Karimi</strong> — student of English Literature at Badakhshan University.</p>
+        <p>I built this page so I (and anyone else) can keep the best AI tools in one clean place.</p>
+        <p>Feedback or just want to say hi?</p>
+        <div class="contact">
+          <a href="mailto:shahimkarimi33@gmail.com"><span class="tag">@</span> shahimkarimi33@gmail.com</a>
+          <a href="tel:+93764167947"><span class="tag">☎</span> +93 764 167 947</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="actions animate delay-4">
+    <button class="action-btn" id="shareBtn">🔗 Share this site</button>
+  </div>
+
+  <div class="signout-row animate delay-4">
+    <span id="userEmail"></span>
+    <button type="button" class="signout-btn" id="signOutBtn">Log out</button>
+  </div>
+
+  <footer class="animate delay-4">
+    Made with ❤️ by Shahim Jan Karimi
+    <div class="update">Last updated · November 2026</div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyB7uE8UNykxLtCRKUearYZyCoSz_VLrTW8",
+    authDomain: "karimi-ai-hub.firebaseapp.com",
+    projectId: "karimi-ai-hub",
+    storageBucket: "karimi-ai-hub.firebasestorage.app",
+    messagingSenderId: "1012444383377",
+    appId: "1:1012444383377:web:ba6f3036541cdd028e9730",
+    measurementId: "G-0649RRBMW2"
+  };
+
+  const authGate = document.getElementById('authGate');
+  const authLoading = document.getElementById('authLoading');
+  const app = document.getElementById('app');
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const authTitle = document.getElementById('authTitle');
+  const authSub = document.getElementById('authSub');
+  const authSubmit = document.getElementById('authSubmit');
+  const authForm = document.getElementById('authForm');
+  const authError = document.getElementById('authError');
+  const authEmail = document.getElementById('authEmail');
+  const authPassword = document.getElementById('authPassword');
+  const userEmail = document.getElementById('userEmail');
+  const signOutBtn = document.getElementById('signOutBtn');
+  const themeBtn = document.getElementById('themeBtn');
+  const shareBtn = document.getElementById('shareBtn');
+
+  // Theme
+  const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  document.documentElement.setAttribute('data-theme', savedTheme);
+  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+  themeBtn.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+    themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+  });
+
+  // Share
+  shareBtn.addEventListener('click', async () => {
+    const data = { title: 'Karimi AI Hub', text: 'One place for every AI assistant', url: location.href };
+    if (navigator.share) {
+      try { await navigator.share(data); } catch(e) {}
+    } else {
+      navigator.clipboard.writeText(location.href);
+      shareBtn.textContent = '✅ Link copied!';
+      setTimeout(() => shareBtn.textContent = '🔗 Share this site', 2000);
+    }
+  });
+
+  if (typeof firebase === 'undefined') {
+    authLoading.querySelector('span').textContent = 'Could not load login system. Check your connection.';
+  } else {
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    let mode = 'login';
+    function setMode(next) {
+      mode = next;
+      authError.textContent = '';
+      if (mode === 'login') {
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        authTitle.textContent = 'Welcome back';
+        authSub.textContent = 'Log in to open Karimi AI Hub.';
+        authSubmit.textContent = 'Log in';
+        authPassword.setAttribute('autocomplete', 'current-password');
+      } else {
+        tabSignup.classList.add('active');
+        tabLogin.classList.remove('active');
+        authTitle.textContent = 'Create your account';
+        authSub.textContent = 'Sign up once to unlock the hub.';
+        authSubmit.textContent = 'Sign up';
+        authPassword.setAttribute('autocomplete', 'new-password');
+      }
+    }
+    tabLogin.addEventListener('click', () => setMode('login'));
+    tabSignup.addEventListener('click', () => setMode('signup'));
+
+    authForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      authError.textContent = '';
+      authSubmit.disabled = true;
+      const email = authEmail.value.trim();
+      const pass = authPassword.value;
+      const action = mode === 'login'
+        ? auth.signInWithEmailAndPassword(email, pass)
+        : auth.createUserWithEmailAndPassword(email, pass);
+      action.catch(function(err) {
+        const messages = {
+          'auth/email-already-in-use': 'This email already has an account — try logging in.',
+          'auth/invalid-email': 'That email looks invalid.',
+          'auth/weak-password': 'Password should be at least 6 characters.',
+          'auth/user-not-found': 'Incorrect email or password.',
+          'auth/wrong-password': 'Incorrect email or password.',
+          'auth/invalid-credential': 'Incorrect email or password.',
+          'auth/unauthorized-domain': 'This domain is not authorized yet.'
+        };
+        authError.textContent = messages[err.code] || 'Something went wrong. Please try again.';
+      }).finally(() => authSubmit.disabled = false);
+    });
+
+    signOutBtn.addEventListener('click', () => auth.signOut());
+
+    auth.onAuthStateChanged(function(user) {
+      authLoading.hidden = true;
+      if (user) {
+        authGate.hidden = true;
+        app.hidden = false;
+        userEmail.textContent = user.email;
+      } else {
+        app.hidden = true;
+        authGate.hidden = false;
+      }
+    });
+  }
+</script>
+</body>
+</html>
