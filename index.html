@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Karimi AI Hub — One Place for Every AI Assistant</title>
-<meta name="description" content="Karimi AI Hub is a free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion — built by Shahim Jan Karimi.">
-<meta name="keywords" content="AI hub, Claude, ChatGPT, Gemini, Grok, Kimi, Notion, AI tools, Shahim Jan Karimi">
+<meta name="description" content="Karimi AI Hub is a free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion — built by Shahim Jan Karimi, student at Badakhshan University.">
+<meta name="keywords" content="AI hub, Claude, ChatGPT, Gemini, Grok, Kimi, Notion, AI tools, Shahim Jan Karimi, Badakhshan University">
 <meta name="author" content="Shahim Jan Karimi">
 <link rel="canonical" href="https://shahimkarimi33-source.github.io/">
 <meta property="og:type" content="website">
@@ -14,236 +14,231 @@
 <meta property="og:url" content="https://shahimkarimi33-source.github.io/">
 <meta property="og:image" content="https://shahimkarimi33-source.github.io/assets/IMG20260704131116.jpg">
 <meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b3df5'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Karimi AI Hub","url":"https://shahimkarimi33-source.github.io/","author":{"@type":"Person","name":"Shahim Jan Karimi"},"description":"A free, one-tap launcher page linking to Claude, ChatGPT, Gemini, Grok, Kimi and Notion."}
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Karimi AI Hub",
+  "url": "https://shahimkarimi33-source.github.io/",
+  "author": {
+    "@type": "Person",
+    "name": "Shahim Jan Karimi"
+  },
+  "description": "A free, one-tap launcher page linking to Claude, ChatGPT, Gemini, Grok, Kimi and Notion."
+}
 </script>
 <style>
-:root {
-  --bg: #f4f2ee;
-  --surface: #ffffff;
-  --fg: #16151a;
-  --muted: #6b6874;
-  --border: #e2ded6;
-  --accent: #5b4df5;
-  --accent-soft: rgba(91,77,245,.12);
-  --shadow: 0 4px 24px rgba(0,0,0,.06);
-  --radius: 16px;
-  --font: 'Inter', system-ui, -apple-system, sans-serif;
+:root{
+  --bg:#f5f3ef;
+  --surface:#ffffff;
+  --fg:#17161a;
+  --muted:#6b6874;
+  --border:#e4e0d8;
+  --accent:#4b3df5;
+  --accent-fg:#ffffff;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
 }
-[data-theme="dark"] {
-  --bg: #0f0e13;
-  --surface: #1a1920;
-  --fg: #f0eff4;
-  --muted: #9b98a5;
-  --border: #2c2a34;
-  --accent: #8b7dff;
-  --accent-soft: rgba(139,125,255,.15);
-  --shadow: 0 4px 24px rgba(0,0,0,.3);
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121115;
+    --surface:#1b1a20;
+    --fg:#f2f1f5;
+    --muted:#9a97a3;
+    --border:#2c2a33;
+    --accent:#8b7dff;
+    --accent-fg:#121115;
+    color-scheme:dark;
+  }
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--font);
-  line-height: 1.5;
-  min-height: 100vh;
-  transition: background .25s, color .25s;
+:root[data-theme="dark"]{
+  --bg:#121115;
+  --surface:#1b1a20;
+  --fg:#f2f1f5;
+  --muted:#9a97a3;
+  --border:#2c2a33;
+  --accent:#8b7dff;
+  --accent-fg:#121115;
+  color-scheme:dark;
 }
-.wrap { max-width: 640px; margin: 0 auto; padding: 0 18px 4rem; }
-
-/* Auth */
-#authGate {
-  position: fixed; inset: 0; z-index: 100;
-  background: var(--bg);
-  display: flex; align-items: center; justify-content: center;
-  padding: 20px;
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  padding:0 max(16px, env(safe-area-inset-left,0px)) 3rem max(16px, env(safe-area-inset-right,0px));
 }
-#authGate[hidden] { display: none !important; }
-.auth-card {
-  width: 100%; max-width: 380px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  padding: 2rem 1.6rem;
-  box-shadow: var(--shadow);
+.wrap{max-width:560px;margin:0 auto;}
+header{padding-top:2.4rem;margin-bottom:1.6rem;}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:1.4rem;}
+.brand{display:flex;align-items:center;gap:.6rem;}
+.logo{
+  flex:none;width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),#d97757);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:1rem;
 }
-.auth-tabs { display: flex; gap: 6px; margin-bottom: 1.4rem; background: var(--bg); border-radius: 12px; padding: 4px; }
-.auth-tab {
-  flex: 1; border: none; background: none; padding: .55rem;
-  border-radius: 10px; font-size: .9rem; font-weight: 600;
-  color: var(--muted); cursor: pointer; transition: .15s;
+.brand-name{font-family:var(--font-display);font-weight:600;font-size:.92rem;}
+.header-actions{display:flex;gap:.4rem;}
+.icon-btn{
+  flex:none;width:36px;height:36px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  cursor:pointer;transition:border-color .12s ease,transform .12s ease;
 }
-.auth-tab.active { background: var(--surface); color: var(--fg); box-shadow: 0 1px 4px rgba(0,0,0,.08); }
-.auth-title { font-size: 1.45rem; font-weight: 700; margin-bottom: .25rem; }
-.auth-sub { color: var(--muted); font-size: .9rem; margin-bottom: 1.4rem; }
-.auth-field { margin-bottom: 1rem; }
-.auth-field label { display: block; font-size: .8rem; color: var(--muted); margin-bottom: .35rem; }
-.auth-field input {
-  width: 100%; padding: .7rem .9rem;
-  border: 1px solid var(--border); border-radius: 12px;
-  background: var(--bg); color: var(--fg); font-size: .95rem;
-  outline: none; transition: border .15s;
+.icon-btn:active{transform:scale(.92);}
+@media (hover:hover){.icon-btn:hover{border-color:var(--accent);}}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 .5rem;
 }
-.auth-field input:focus { border-color: var(--accent); }
-.auth-submit {
-  width: 100%; padding: .8rem; border: none; border-radius: 12px;
-  background: var(--accent); color: #fff; font-weight: 600; font-size: .95rem;
-  cursor: pointer; margin-top: .3rem; transition: opacity .15s;
+h1{font-family:var(--font-display);font-size:2.1rem;line-height:1.15;margin:0 0 .5rem;text-wrap:balance;}
+.sub{color:var(--muted);margin:0;font-size:1rem;max-width:42ch;}
+.stat-row{display:flex;gap:.6rem;margin-top:1.1rem;flex-wrap:wrap;}
+.stat-pill{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;
+  padding:.35rem .8rem;font-size:.78rem;color:var(--muted);
 }
-.auth-submit:active { opacity: .85; }
-.auth-error { color: #e05a6b; font-size: .85rem; margin-top: .7rem; min-height: 1.2em; }
-#authLoading {
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  min-height: 100vh; color: var(--muted); gap: .8rem;
+.stat-pill b{color:var(--fg);font-family:var(--font-display);}
+h2{font-family:var(--font-display);font-size:1.1rem;margin:2.2rem 0 1rem;}
+.list{display:flex;flex-direction:column;gap:.6rem;}
+.tool{
+  display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  text-decoration:none;color:var(--fg);transition:border-color .12s ease,transform .12s ease,box-shadow .12s ease;
+  opacity:0;transform:translateY(8px);animation:rise .4s ease forwards;
 }
-#authLoading[hidden] { display: none !important; }
-
-/* Header */
-header { padding: 2.8rem 0 1.8rem; text-align: center; position: relative; }
-.logo {
-  display: inline-flex; align-items: center; gap: .55rem;
-  font-weight: 700; font-size: 1.05rem; margin-bottom: 1.1rem;
-  color: var(--fg);
+.tool:active{transform:scale(.98);}
+@media (hover:hover){.tool:hover{border-color:var(--accent);box-shadow:0 4px 18px -8px rgba(0,0,0,.25);}}
+@keyframes rise{to{opacity:1;transform:translateY(0);}}
+.mono{
+  flex:none;width:44px;height:44px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:600;font-size:1rem;color:#fff;
 }
-.logo-icon {
-  width: 34px; height: 34px; border-radius: 10px;
-  background: linear-gradient(135deg, #5b4df5, #8b7dff);
-  display: flex; align-items: center; justify-content: center;
-  color: #fff; font-weight: 800; font-size: .95rem;
+.body{flex:1;min-width:0;}
+.name{font-family:var(--font-display);font-weight:600;font-size:1.02rem;margin:0 0 .1rem;}
+.desc{margin:0;font-size:.82rem;color:var(--muted);line-height:1.4;}
+.why{margin:.25rem 0 0;font-size:.78rem;color:var(--muted);line-height:1.4;}
+.arrow{flex:none;color:var(--muted);font-size:1.1rem;}
+.updates{display:flex;flex-direction:column;gap:.7rem;}
+.update{
+  padding:.9rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;
 }
-h1 { font-size: 1.85rem; font-weight: 750; line-height: 1.2; margin-bottom: .5rem; letter-spacing: -.02em; }
-.sub { color: var(--muted); font-size: .98rem; max-width: 36ch; margin: 0 auto; }
-
-/* Theme toggle */
-.theme-btn {
-  position: absolute; top: 1.6rem; right: 0;
-  width: 40px; height: 40px; border-radius: 12px;
-  border: 1px solid var(--border); background: var(--surface);
-  display: flex; align-items: center; justify-content: center;
-  cursor: pointer; font-size: 1.1rem; transition: .15s;
+.update time{font-size:.72rem;color:var(--muted);letter-spacing:.04em;}
+.update p{margin:.3rem 0 0;font-size:.88rem;line-height:1.5;}
+.about{
+  margin-top:2.5rem;padding:1.4rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;
+  display:flex;gap:1.1rem;align-items:flex-start;
 }
-.theme-btn:hover { border-color: var(--accent); }
-
-/* Sections */
-section { margin-top: 2.4rem; }
-.section-title {
-  font-size: 1.05rem; font-weight: 700; margin-bottom: 1rem;
-  display: flex; align-items: center; gap: .5rem;
+.avatar{
+  flex:none;width:68px;height:68px;border-radius:50%;
+  object-fit:cover;border:1px solid var(--border);
 }
-
-/* Tools */
-.tools { display: flex; flex-direction: column; gap: .7rem; }
-.tool {
-  display: flex; align-items: center; gap: 1rem;
-  padding: 1rem 1.1rem; background: var(--surface);
-  border: 1px solid var(--border); border-radius: var(--radius);
-  text-decoration: none; color: var(--fg);
-  transition: border-color .15s, transform .12s, box-shadow .15s;
+.about-text{min-width:0;}
+.about p{margin:0 0 .6rem;font-size:.92rem;line-height:1.6;color:var(--fg);}
+.about p:last-child{margin-bottom:0;}
+@media (max-width:360px){
+  .about{flex-direction:column;align-items:center;text-align:center;}
 }
-.tool:hover { border-color: var(--accent); box-shadow: var(--shadow); }
-.tool:active { transform: scale(.985); }
-.tool-icon {
-  width: 46px; height: 46px; border-radius: 12px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 1.05rem; color: #fff; flex-shrink: 0;
+.contact{
+  margin-top:1rem;display:flex;flex-direction:column;gap:.5rem;
 }
-.tool-body { flex: 1; min-width: 0; }
-.tool-name { font-weight: 650; font-size: 1.02rem; margin-bottom: .1rem; }
-.tool-desc { font-size: .82rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.tool-arrow { color: var(--muted); font-size: 1.15rem; }
-
-/* Features */
-.features {
-  display: grid; grid-template-columns: 1fr 1fr; gap: .7rem;
+.contact a{
+  display:flex;align-items:center;gap:.6rem;
+  color:var(--fg);text-decoration:none;font-size:.9rem;
+  padding:.6rem .8rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);transition:border-color .12s ease;
 }
-.feature {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; padding: 1.1rem;
+.contact a:hover{border-color:var(--accent);}
+.contact .tag{
+  flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:var(--accent-fg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;
 }
-.feature-icon { font-size: 1.3rem; margin-bottom: .4rem; }
-.feature h3 { font-size: .92rem; font-weight: 650; margin-bottom: .25rem; }
-.feature p { font-size: .8rem; color: var(--muted); line-height: 1.45; }
-
-/* About */
-.about {
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: var(--radius); padding: 1.4rem;
-  display: flex; gap: 1.2rem; align-items: flex-start;
+.share-btn{
+  margin-top:1.4rem;width:100%;padding:.8rem;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);color:var(--fg);
+  font-family:var(--font-body);font-weight:600;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  transition:border-color .12s ease,transform .12s ease;
 }
-.avatar {
-  width: 72px; height: 72px; border-radius: 50%;
-  object-fit: cover; border: 2px solid var(--border); flex-shrink: 0;
+.share-btn:active{transform:scale(.98);}
+@media (hover:hover){.share-btn:hover{border-color:var(--accent);}}
+footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
+#authGate{
+  position:fixed;inset:0;z-index:50;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  padding:0 max(16px, env(safe-area-inset-left,0px)) 2rem max(16px, env(safe-area-inset-right,0px));
 }
-.about-text p { font-size: .92rem; margin-bottom: .55rem; color: var(--fg); }
-.about-text p:last-child { margin-bottom: 0; }
-.contact { display: flex; flex-direction: column; gap: .45rem; margin-top: .9rem; }
-.contact a {
-  display: flex; align-items: center; gap: .55rem;
-  font-size: .88rem; color: var(--fg); text-decoration: none;
-  padding: .55rem .75rem; border: 1px solid var(--border);
-  border-radius: 10px; background: var(--bg); transition: .15s;
+#authGate[hidden]{display:none;}
+.auth-card{
+  width:100%;max-width:380px;
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:1.8rem 1.5rem;
 }
-.contact a:hover { border-color: var(--accent); }
-.contact .tag {
-  width: 26px; height: 26px; border-radius: 50%;
-  background: var(--accent); color: #fff;
-  display: flex; align-items: center; justify-content: center;
-  font-size: .72rem; font-weight: 700; flex-shrink: 0;
+.auth-logo{display:flex;justify-content:center;margin-bottom:1rem;}
+.auth-title{font-family:var(--font-display);font-size:1.4rem;margin:0 0 .3rem;text-align:center;}
+.auth-sub{color:var(--muted);font-size:.88rem;margin:0 0 1.3rem;text-align:center;}
+.auth-tabs{display:flex;gap:.4rem;margin-bottom:1.2rem;background:var(--bg);border-radius:10px;padding:4px;}
+.auth-tab{
+  flex:1;border:none;background:none;padding:.5rem;border-radius:8px;
+  font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--muted);
 }
-
-/* Share + Signout */
-.actions {
-  display: flex; gap: .6rem; margin-top: 1.8rem;
+.auth-tab.active{background:var(--surface);color:var(--fg);}
+.auth-field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem;}
+.auth-field label{font-size:.78rem;color:var(--muted);}
+.auth-field input{
+  font-family:var(--font-body);font-size:.95rem;
+  padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--fg);
 }
-.action-btn {
-  flex: 1; display: flex; align-items: center; justify-content: center; gap: .4rem;
-  padding: .7rem; border: 1px solid var(--border); border-radius: 12px;
-  background: var(--surface); color: var(--fg); font-size: .88rem; font-weight: 550;
-  cursor: pointer; transition: .15s;
+.auth-submit{
+  width:100%;padding:.75rem;border:none;border-radius:10px;
+  background:var(--accent);color:var(--accent-fg);
+  font-family:var(--font-body);font-weight:600;font-size:.95rem;
+  margin-top:.3rem;transition:opacity .12s ease,transform .12s ease;
 }
-.action-btn:hover { border-color: var(--accent); }
-.signout-row {
-  display: flex; align-items: center; justify-content: space-between;
-  margin-top: 1.2rem; padding: .75rem 1rem;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 12px; font-size: .85rem;
+.auth-submit:active{opacity:.85;transform:scale(.98);}
+.auth-error{color:#d6485f;font-size:.82rem;margin:.6rem 0 0;min-height:1.1em;}
+#authLoading{
+  display:flex;align-items:center;justify-content:center;min-height:100vh;
+  color:var(--muted);font-size:.9rem;flex-direction:column;gap:.8rem;
 }
-.signout-row span { color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.signout-btn {
-  border: 1px solid var(--border); background: none; color: var(--fg);
-  padding: .35rem .75rem; border-radius: 8px; font-size: .8rem; cursor: pointer;
+#authLoading[hidden]{display:none;}
+.signout-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:2.2rem;padding:.8rem 1rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;font-size:.85rem;
 }
-
-/* Footer */
-footer {
-  margin-top: 2.8rem; text-align: center;
-  color: var(--muted); font-size: .78rem;
+.signout-row span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.signout-btn{
+  flex:none;border:1px solid var(--border);background:none;color:var(--fg);
+  padding:.4rem .8rem;border-radius:8px;font-size:.8rem;font-family:var(--font-body);
 }
-footer .update { margin-top: .3rem; font-size: .72rem; }
-
-/* Animations */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+.retry-btn{
+  border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  padding:.5rem 1rem;border-radius:8px;font-size:.85rem;font-family:var(--font-body);
 }
-.animate { animation: fadeUp .4s ease both; }
-.delay-1 { animation-delay: .05s; }
-.delay-2 { animation-delay: .1s; }
-.delay-3 { animation-delay: .15s; }
-.delay-4 { animation-delay: .2s; }
-
-@media (max-width: 420px) {
-  .features { grid-template-columns: 1fr; }
-  .about { flex-direction: column; align-items: center; text-align: center; }
-  .contact a { justify-content: center; }
+.toast{
+  position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%) translateY(20px);
+  background:var(--fg);color:var(--bg);padding:.6rem 1.1rem;border-radius:999px;
+  font-size:.82rem;opacity:0;transition:opacity .2s ease,transform .2s ease;pointer-events:none;z-index:60;
 }
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
 
-<!-- AUTH GATE -->
 <div id="authGate" hidden>
   <div class="auth-card">
+    <div class="auth-logo"><div class="logo">K</div></div>
     <div class="auth-tabs">
       <button type="button" class="auth-tab active" id="tabLogin">Log in</button>
       <button type="button" class="auth-tab" id="tabSignup">Sign up</button>
@@ -267,130 +262,125 @@ footer .update { margin-top: .3rem; font-size: .72rem; }
 
 <div id="authLoading">
   <span>Loading…</span>
+  <button type="button" class="retry-btn" id="retryBtn" hidden>Retry</button>
 </div>
 
-<!-- MAIN APP -->
 <div class="wrap" id="app" hidden>
-  <header class="animate">
-    <button class="theme-btn" id="themeBtn" title="Toggle theme">🌓</button>
-    <div class="logo">
-      <div class="logo-icon">K</div>
-      <span>Karimi AI Hub</span>
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="logo">K</div>
+        <span class="brand-name">Karimi AI Hub</span>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
+        <button type="button" class="icon-btn" id="shareIconBtn" title="Share" aria-label="Share">↗</button>
+      </div>
     </div>
-    <h1>Every AI assistant,<br>one tap away</h1>
-    <p class="sub">A free launcher for the AI tools I use every day — open any of them instantly.</p>
+    <p class="eyebrow">Karimi AI Hub</p>
+    <h1>Every AI assistant, one tap away</h1>
+    <p class="sub">A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer.</p>
+    <div class="stat-row">
+      <span class="stat-pill">👁 <b id="visitCount">—</b> visits</span>
+      <span class="stat-pill">🛠 <b>6</b> AI tools</span>
+    </div>
   </header>
 
-  <section class="animate delay-1">
-    <h2 class="section-title">🚀 Launch</h2>
-    <div class="tools">
-      <a class="tool" href="https://claude.ai" target="_blank" rel="noopener">
-        <div class="tool-icon" style="background:#d97757">C</div>
-        <div class="tool-body">
-          <div class="tool-name">Claude</div>
-          <div class="tool-desc">Anthropic · writing, research & code</div>
-        </div>
-        <span class="tool-arrow">↗</span>
-      </a>
-      <a class="tool" href="https://chat.openai.com" target="_blank" rel="noopener">
-        <div class="tool-icon" style="background:#10a37f">G</div>
-        <div class="tool-body">
-          <div class="tool-name">ChatGPT</div>
-          <div class="tool-desc">OpenAI · general-purpose assistant</div>
-        </div>
-        <span class="tool-arrow">↗</span>
-      </a>
-      <a class="tool" href="https://gemini.google.com" target="_blank" rel="noopener">
-        <div class="tool-icon" style="background:#4b73f0">G</div>
-        <div class="tool-body">
-          <div class="tool-name">Gemini</div>
-          <div class="tool-desc">Google · search-powered AI</div>
-        </div>
-        <span class="tool-arrow">↗</span>
-      </a>
-      <a class="tool" href="https://grok.com" target="_blank" rel="noopener">
-        <div class="tool-icon" style="background:#1a1a1a">X</div>
-        <div class="tool-body">
-          <div class="tool-name">Grok</div>
-          <div class="tool-desc">xAI · real-time & witty</div>
-        </div>
-        <span class="tool-arrow">↗</span>
-      </a>
-      <a class="tool" href="https://kimi.moonshot.cn" target="_blank" rel="noopener">
-        <div class="tool-icon" style="background:#2b2e8c">K</div>
-        <div class="tool-body">
-          <div class="tool-name">Kimi</div>
-          <div class="tool-desc">Moonshot · long-context chat</div>
-        </div>
-        <span class="tool-arrow">↗</span>
-      </a>
-      <a class="tool" href="https://notion.so" target="_blank" rel="noopener">
-        <div class="tool-icon" style="background:#17161a">N</div>
-        <div class="tool-body">
-          <div class="tool-name">Notion</div>
-          <div class="tool-desc">Docs, notes & AI workspace</div>
-        </div>
-        <span class="tool-arrow">↗</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="animate delay-2">
-    <h2 class="section-title">✨ Why this hub?</h2>
-    <div class="features">
-      <div class="feature">
-        <div class="feature-icon">⚡</div>
-        <h3>One-tap access</h3>
-        <p>No more searching or typing long URLs. Just open and go.</p>
+  <h2>Launch</h2>
+  <div class="list">
+    <a class="tool" style="animation-delay:.02s" href="https://claude.ai" target="_blank" rel="noopener">
+      <div class="mono" style="background:#d97757">C</div>
+      <div class="body">
+        <p class="name">Claude</p>
+        <p class="desc">Anthropic · writing, research, code</p>
+        <p class="why">Best for careful writing, long documents and thinking things through.</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">📱</div>
-        <h3>Mobile first</h3>
-        <p>Designed to work perfectly on any phone or tablet.</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.07s" href="https://chat.openai.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#10a37f">G</div>
+      <div class="body">
+        <p class="name">ChatGPT</p>
+        <p class="desc">OpenAI · general assistant</p>
+        <p class="why">A solid all-rounder for everyday questions and quick tasks.</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">🔒</div>
-        <h3>Private login</h3>
-        <p>Only registered users can open the tools. Your list stays personal.</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.12s" href="https://gemini.google.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#4b73f0">G</div>
+      <div class="body">
+        <p class="name">Gemini</p>
+        <p class="desc">Google · search-linked assistant</p>
+        <p class="why">Handy when you want answers connected to live Google search.</p>
       </div>
-      <div class="feature">
-        <div class="feature-icon">🌙</div>
-        <h3>Dark mode</h3>
-        <p>Easy on the eyes day or night. Toggle anytime.</p>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.17s" href="https://grok.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#1a1a1a">X</div>
+      <div class="body">
+        <p class="name">Grok</p>
+        <p class="desc">xAI · real-time, X-integrated</p>
+        <p class="why">Good for current events and what's trending right now.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="animate delay-3">
-    <h2 class="section-title">👤 About</h2>
-    <div class="about">
-      <img class="avatar" src="assets/IMG20260704131116.jpg" alt="Shahim Jan Karimi">
-      <div class="about-text">
-        <p><strong>Shahim Jan Karimi</strong> — student of English Literature at Badakhshan University.</p>
-        <p>I built this page so I (and anyone else) can keep the best AI tools in one clean place.</p>
-        <p>Feedback or just want to say hi?</p>
-        <div class="contact">
-          <a href="mailto:shahimkarimi33@gmail.com"><span class="tag">@</span> shahimkarimi33@gmail.com</a>
-          <a href="tel:+93764167947"><span class="tag">☎</span> +93 764 167 947</a>
-        </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.22s" href="https://kimi.moonshot.cn" target="_blank" rel="noopener">
+      <div class="mono" style="background:#2b2e8c">K</div>
+      <div class="body">
+        <p class="name">Kimi</p>
+        <p class="desc">Moonshot AI · long-context chat</p>
+        <p class="why">Useful for feeding in very long texts or documents at once.</p>
       </div>
-    </div>
-  </section>
-
-  <div class="actions animate delay-4">
-    <button class="action-btn" id="shareBtn">🔗 Share this site</button>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.27s" href="https://notion.so" target="_blank" rel="noopener">
+      <div class="mono" style="background:#17161a">N</div>
+      <div class="body">
+        <p class="name">Notion</p>
+        <p class="desc">Docs, notes &amp; AI workspace</p>
+        <p class="why">Where I keep notes, plans and documents organized.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
   </div>
 
-  <div class="signout-row animate delay-4">
+  <h2>Updates</h2>
+  <div class="updates">
+    <div class="update">
+      <time>Nov 2026</time>
+      <p>Launched Karimi AI Hub with one-tap access to Claude, ChatGPT, Gemini, Grok, Kimi and Notion.</p>
+    </div>
+    <div class="update">
+      <time>Nov 2026</time>
+      <p>Added account sign-up/login so the hub works like a real website, plus a short description for each tool.</p>
+    </div>
+  </div>
+
+  <h2>About</h2>
+  <div class="about">
+    <img class="avatar" src="assets/IMG20260704131116.jpg" alt="Shahim Jan Karimi">
+    <div class="about-text">
+      <p><strong>Shahim Jan Karimi</strong> — student in the English Literature Department at Badakhshan University.</p>
+      <p>I built this page to keep the AI tools I rely on in one place, and to share it with anyone who wants the same shortcut.</p>
+      <p>Got feedback, a suggestion, or just want to say hi? Reach me directly:</p>
+      <div class="contact">
+        <a href="mailto:shahimkarimi33@gmail.com"><span class="tag">@</span> Email — shahimkarimi33@gmail.com</a>
+        <a href="tel:+93764167947"><span class="tag">☎</span> Call / WhatsApp — +93 764 167 947</a>
+      </div>
+    </div>
+  </div>
+
+  <button type="button" class="share-btn" id="shareBtn">↗ Share this page</button>
+
+  <div class="signout-row">
     <span id="userEmail"></span>
     <button type="button" class="signout-btn" id="signOutBtn">Log out</button>
   </div>
 
-  <footer class="animate delay-4">
-    Made with ❤️ by Shahim Jan Karimi
-    <div class="update">Last updated · November 2026</div>
-  </footer>
+  <footer>Made by Shahim Jan Karimi</footer>
 </div>
+
+<div class="toast" id="toast"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
@@ -407,6 +397,7 @@ footer .update { margin-top: .3rem; font-size: .72rem; }
 
   const authGate = document.getElementById('authGate');
   const authLoading = document.getElementById('authLoading');
+  const retryBtn = document.getElementById('retryBtn');
   const app = document.getElementById('app');
   const tabLogin = document.getElementById('tabLogin');
   const tabSignup = document.getElementById('tabSignup');
@@ -421,60 +412,89 @@ footer .update { margin-top: .3rem; font-size: .72rem; }
   const signOutBtn = document.getElementById('signOutBtn');
   const themeBtn = document.getElementById('themeBtn');
   const shareBtn = document.getElementById('shareBtn');
+  const shareIconBtn = document.getElementById('shareIconBtn');
+  const toast = document.getElementById('toast');
+  const visitCount = document.getElementById('visitCount');
 
-  // Theme
-  const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  document.documentElement.setAttribute('data-theme', savedTheme);
-  themeBtn.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
-  themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(()=> toast.classList.remove('show'), 1800);
+  }
+
+  // --- theme toggle ---
+  try{
+    const saved = localStorage.getItem('kaih-theme');
+    if(saved) document.documentElement.setAttribute('data-theme', saved);
+  }catch(e){}
+  themeBtn.addEventListener('click', function(){
+    const current = document.documentElement.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let next;
+    if(!current) next = prefersDark ? 'light' : 'dark';
+    else if(current === 'dark') next = 'light';
+    else next = 'dark';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-    themeBtn.textContent = next === 'dark' ? '☀️' : '🌙';
+    try{ localStorage.setItem('kaih-theme', next); }catch(e){}
   });
 
-  // Share
-  shareBtn.addEventListener('click', async () => {
-    const data = { title: 'Karimi AI Hub', text: 'One place for every AI assistant', url: location.href };
-    if (navigator.share) {
-      try { await navigator.share(data); } catch(e) {}
+  // --- share ---
+  function doShare(){
+    const shareData = { title: 'Karimi AI Hub', text: 'Every AI assistant, one tap away.', url: location.href };
+    if(navigator.share){
+      navigator.share(shareData).catch(function(){});
+    } else if(navigator.clipboard){
+      navigator.clipboard.writeText(location.href).then(function(){
+        showToast('Link copied!');
+      }).catch(function(){
+        showToast(location.href);
+      });
     } else {
-      navigator.clipboard.writeText(location.href);
-      shareBtn.textContent = '✅ Link copied!';
-      setTimeout(() => shareBtn.textContent = '🔗 Share this site', 2000);
+      showToast(location.href);
     }
-  });
+  }
+  shareBtn.addEventListener('click', doShare);
+  shareIconBtn.addEventListener('click', doShare);
+
+  // --- visit counter (best effort, fails silently) ---
+  fetch('https://api.countapi.xyz/hit/karimi-ai-hub-shahim/visits')
+    .then(function(r){ return r.json(); })
+    .then(function(data){ visitCount.textContent = data.value; })
+    .catch(function(){ visitCount.parentElement.hidden = true; });
+
+  retryBtn.addEventListener('click', function(){ location.reload(); });
 
   if (typeof firebase === 'undefined') {
-    authLoading.querySelector('span').textContent = 'Could not load login system. Check your connection.';
+    authLoading.querySelector('span').textContent = 'Could not load the login system (network problem).';
+    retryBtn.hidden = false;
   } else {
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
 
     let mode = 'login';
-    function setMode(next) {
+    function setMode(next){
       mode = next;
       authError.textContent = '';
-      if (mode === 'login') {
+      if(mode === 'login'){
         tabLogin.classList.add('active');
         tabSignup.classList.remove('active');
         authTitle.textContent = 'Welcome back';
         authSub.textContent = 'Log in to open Karimi AI Hub.';
         authSubmit.textContent = 'Log in';
-        authPassword.setAttribute('autocomplete', 'current-password');
+        authPassword.setAttribute('autocomplete','current-password');
       } else {
         tabSignup.classList.add('active');
         tabLogin.classList.remove('active');
         authTitle.textContent = 'Create your account';
-        authSub.textContent = 'Sign up once to unlock the hub.';
+        authSub.textContent = 'Sign up once to unlock Karimi AI Hub.';
         authSubmit.textContent = 'Sign up';
-        authPassword.setAttribute('autocomplete', 'new-password');
+        authPassword.setAttribute('autocomplete','new-password');
       }
     }
-    tabLogin.addEventListener('click', () => setMode('login'));
-    tabSignup.addEventListener('click', () => setMode('signup'));
+    tabLogin.addEventListener('click', ()=> setMode('login'));
+    tabSignup.addEventListener('click', ()=> setMode('signup'));
 
-    authForm.addEventListener('submit', function(e) {
+    authForm.addEventListener('submit', function(e){
       e.preventDefault();
       authError.textContent = '';
       authSubmit.disabled = true;
@@ -483,25 +503,33 @@ footer .update { margin-top: .3rem; font-size: .72rem; }
       const action = mode === 'login'
         ? auth.signInWithEmailAndPassword(email, pass)
         : auth.createUserWithEmailAndPassword(email, pass);
-      action.catch(function(err) {
-        const messages = {
-          'auth/email-already-in-use': 'This email already has an account — try logging in.',
-          'auth/invalid-email': 'That email looks invalid.',
-          'auth/weak-password': 'Password should be at least 6 characters.',
-          'auth/user-not-found': 'Incorrect email or password.',
-          'auth/wrong-password': 'Incorrect email or password.',
-          'auth/invalid-credential': 'Incorrect email or password.',
-          'auth/unauthorized-domain': 'This domain is not authorized yet.'
-        };
-        authError.textContent = messages[err.code] || 'Something went wrong. Please try again.';
-      }).finally(() => authSubmit.disabled = false);
+      action.catch(function(err){
+        authError.textContent = friendlyError(err.code);
+      }).finally(function(){
+        authSubmit.disabled = false;
+      });
     });
 
-    signOutBtn.addEventListener('click', () => auth.signOut());
+    function friendlyError(code){
+      switch(code){
+        case 'auth/email-already-in-use': return 'This email already has an account — try logging in instead.';
+        case 'auth/invalid-email': return 'That email address looks invalid.';
+        case 'auth/weak-password': return 'Password should be at least 6 characters.';
+        case 'auth/user-not-found':
+        case 'auth/wrong-password':
+        case 'auth/invalid-credential': return 'Incorrect email or password.';
+        case 'auth/unauthorized-domain': return 'This website address is not yet authorized — contact the site owner.';
+        default: return 'Something went wrong. Please try again.';
+      }
+    }
 
-    auth.onAuthStateChanged(function(user) {
+    signOutBtn.addEventListener('click', function(){
+      auth.signOut();
+    });
+
+    auth.onAuthStateChanged(function(user){
       authLoading.hidden = true;
-      if (user) {
+      if(user){
         authGate.hidden = true;
         app.hidden = false;
         userEmail.textContent = user.email;
