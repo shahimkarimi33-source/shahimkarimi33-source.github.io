@@ -223,6 +223,12 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
 }
 .auth-submit:active{opacity:.85;transform:scale(.98);}
 .auth-error{color:#d6485f;font-size:.82rem;margin:.6rem 0 0;min-height:1.1em;}
+.auth-error.success{color:#1f9d55;}
+.forgot-link{
+  display:inline-block;background:none;border:none;color:var(--accent);
+  font-family:var(--font-body);font-size:.8rem;margin-top:-.4rem;margin-bottom:.9rem;
+  padding:0;cursor:pointer;text-decoration:underline;
+}
 .auth-lang-row{display:flex;justify-content:center;margin-bottom:1rem;}
 #authLoading{
   display:flex;align-items:center;justify-content:center;min-height:100vh;
@@ -274,6 +280,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
         <label for="authPassword" data-i18n="passwordLabel">Password</label>
         <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
       </div>
+      <button type="button" class="forgot-link" id="forgotBtn" data-i18n="forgotLink">Forgot password?</button>
       <button type="submit" class="auth-submit" id="authSubmit" data-i18n="loginBtn">Log in</button>
       <p class="auth-error" id="authError"></p>
     </form>
@@ -462,7 +469,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       errWrongCreds:"Incorrect email or password.",
       errUnauthorizedDomain:"This website address is not yet authorized — contact the site owner.",
       errGeneric:"Something went wrong. Please try again.",
-      networkError:"Could not load the login system (network problem)."
+      networkError:"Could not load the login system (network problem).",
+      forgotLink:"Forgot password?",
+      needEmailFirst:"Type your email above first, then tap this again.",
+      resetSent:"Password reset email sent — check your inbox."
     },
     fa: {
       tabLogin:"ورود", tabSignup:"ثبت‌نام",
@@ -496,7 +506,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       errWrongCreds:"ایمیل یا رمز عبور اشتباه است.",
       errUnauthorizedDomain:"این آدرس وب‌سایت هنوز مجاز نشده — با مالک سایت تماس بگیرید.",
       errGeneric:"مشکلی پیش آمد. دوباره تلاش کنید.",
-      networkError:"سیستم ورود بارگذاری نشد (مشکل شبکه)."
+      networkError:"سیستم ورود بارگذاری نشد (مشکل شبکه).",
+      forgotLink:"رمز عبور را فراموش کرده‌اید؟",
+      needEmailFirst:"اول ایمیلت را بالا بنویس، بعد دوباره روی این بزن.",
+      resetSent:"ایمیل بازنشانی رمز عبور ارسال شد — صندوق ایمیلت را چک کن."
     },
     ps: {
       tabLogin:"ننوتل", tabSignup:"نوم لیکنه",
@@ -530,7 +543,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       errWrongCreds:"بریښنالیک یا پټنوم غلط دی.",
       errUnauthorizedDomain:"دا ویب پته لاهم اجازه نه لري — د سایټ خاوند سره اړیکه ونیسئ.",
       errGeneric:"یو څه غلط شول. بیا هڅه وکړئ.",
-      networkError:"د ننوتلو سیسټم بار نشو (د شبکې ستونزه)."
+      networkError:"د ننوتلو سیسټم بار نشو (د شبکې ستونزه).",
+      forgotLink:"پټنوم مو هیر کړی دی؟",
+      needEmailFirst:"لومړی خپل بریښنالیک پورته ولیکئ، بیا یې بیا کلیک وکړئ.",
+      resetSent:"د پټنوم بیا تنظیم بریښنالیک ولېږل شو — خپل بریښنالیک وګورئ."
     },
     ar: {
       tabLogin:"تسجيل الدخول", tabSignup:"إنشاء حساب",
@@ -564,7 +580,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       errWrongCreds:"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
       errUnauthorizedDomain:"عنوان هذا الموقع غير مصرّح به بعد — تواصل مع مالك الموقع.",
       errGeneric:"حدث خطأ ما. حاول مرة أخرى.",
-      networkError:"تعذّر تحميل نظام تسجيل الدخول (مشكلة في الشبكة)."
+      networkError:"تعذّر تحميل نظام تسجيل الدخول (مشكلة في الشبكة).",
+      forgotLink:"نسيت كلمة المرور؟",
+      needEmailFirst:"اكتب بريدك الإلكتروني أعلاه أولاً، ثم اضغط هنا مرة أخرى.",
+      resetSent:"تم إرسال بريد إعادة تعيين كلمة المرور — تحقق من بريدك الوارد."
     }
   };
 
@@ -631,6 +650,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
   const langBtn = document.getElementById('langBtn');
   const authLangBtn = document.getElementById('authLangBtn');
   const langMenu = document.getElementById('langMenu');
+  const forgotBtn = document.getElementById('forgotBtn');
 
   function showToast(msg){
     toast.textContent = msg;
@@ -702,6 +722,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       mode = next;
       authError.textContent = '';
       const dict = I18N[currentLang];
+      authError.classList.remove('success');
       if(mode === 'login'){
         tabLogin.classList.add('active');
         tabSignup.classList.remove('active');
@@ -709,6 +730,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
         authSub.textContent = dict.authWelcomeSub;
         authSubmit.textContent = dict.loginBtn;
         authPassword.setAttribute('autocomplete','current-password');
+        forgotBtn.hidden = false;
       } else {
         tabSignup.classList.add('active');
         tabLogin.classList.remove('active');
@@ -716,11 +738,29 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
         authSub.textContent = dict.authCreateSub;
         authSubmit.textContent = dict.signupBtn;
         authPassword.setAttribute('autocomplete','new-password');
+        forgotBtn.hidden = true;
       }
     }
     tabLogin.addEventListener('click', ()=> setMode('login'));
     tabSignup.addEventListener('click', ()=> setMode('signup'));
     setMode('login');
+
+    forgotBtn.addEventListener('click', function(){
+      const dict = I18N[currentLang];
+      const email = authEmail.value.trim();
+      if(!email){
+        authError.classList.remove('success');
+        authError.textContent = dict.needEmailFirst;
+        return;
+      }
+      auth.sendPasswordResetEmail(email).then(function(){
+        authError.classList.add('success');
+        authError.textContent = dict.resetSent;
+      }).catch(function(err){
+        authError.classList.remove('success');
+        authError.textContent = friendlyError(err.code);
+      });
+    });
 
     authForm.addEventListener('submit', function(e){
       e.preventDefault();
