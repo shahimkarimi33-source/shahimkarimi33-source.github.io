@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -152,7 +153,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
 }
 .auth-submit:active{opacity:.85;}
 .auth-error{color:#d6485f;font-size:.82rem;margin:.6rem 0 0;min-height:1.1em;}
-.auth-loading{display:flex;align-items:center;justify-content:center;min-height:100vh;color:var(--muted);font-size:.9rem;}
+.auth-loading{display:flex;align-items:center;justify-content:center;min-height:100vh;color:var(--muted);font-size:.9rem;flex-direction:column;gap:.8rem;}
 .signout-row{
   display:flex;align-items:center;justify-content:space-between;
   margin-top:2.2rem;padding:.8rem 1rem;background:var(--surface);
@@ -162,6 +163,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
 .signout-btn{
   flex:none;border:1px solid var(--border);background:none;color:var(--fg);
   padding:.4rem .8rem;border-radius:8px;font-size:.8rem;font-family:var(--font-body);
+}
+.retry-btn{
+  border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  padding:.5rem 1rem;border-radius:8px;font-size:.85rem;font-family:var(--font-body);
 }
 </style>
 </head>
@@ -190,7 +195,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
   </div>
 </div>
 
-<div id="authLoading" class="auth-loading">Loading…</div>
+<div id="authLoading" class="auth-loading">
+  <span>Loading…</span>
+  <button type="button" class="retry-btn" id="retryBtn" hidden>Retry</button>
+</div>
 
 <div class="wrap" id="app" hidden>
   <header>
@@ -255,8 +263,8 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
   <footer>Made by Shahim Jan Karimi</footer>
 </div>
 
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
-<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
 <script>
   const firebaseConfig = {
     apiKey: "AIzaSyB7uE8UNykxLtCRKUearYZyCoSz_VLrTW8",
@@ -267,11 +275,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
     appId: "1:1012444383377:web:ba6f3036541cdd028e9730",
     measurementId: "G-0649RRBMW2"
   };
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
 
   const authGate = document.getElementById('authGate');
   const authLoading = document.getElementById('authLoading');
+  const retryBtn = document.getElementById('retryBtn');
   const app = document.getElementById('app');
   const tabLogin = document.getElementById('tabLogin');
   const tabSignup = document.getElementById('tabSignup');
@@ -285,73 +292,83 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
   const userEmail = document.getElementById('userEmail');
   const signOutBtn = document.getElementById('signOutBtn');
 
-  let mode = 'login';
+  retryBtn.addEventListener('click', function(){ location.reload(); });
 
-  function setMode(next){
-    mode = next;
-    authError.textContent = '';
-    if(mode === 'login'){
-      tabLogin.classList.add('active');
-      tabSignup.classList.remove('active');
-      authTitle.textContent = 'Welcome back';
-      authSub.textContent = 'Log in to open Karimi AI Hub.';
-      authSubmit.textContent = 'Log in';
-      authPassword.setAttribute('autocomplete','current-password');
-    } else {
-      tabSignup.classList.add('active');
-      tabLogin.classList.remove('active');
-      authTitle.textContent = 'Create your account';
-      authSub.textContent = 'Sign up once to unlock Karimi AI Hub.';
-      authSubmit.textContent = 'Sign up';
-      authPassword.setAttribute('autocomplete','new-password');
+  if (typeof firebase === 'undefined') {
+    authLoading.querySelector('span').textContent = 'Could not load the login system (network problem).';
+    retryBtn.hidden = false;
+  } else {
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    let mode = 'login';
+    function setMode(next){
+      mode = next;
+      authError.textContent = '';
+      if(mode === 'login'){
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        authTitle.textContent = 'Welcome back';
+        authSub.textContent = 'Log in to open Karimi AI Hub.';
+        authSubmit.textContent = 'Log in';
+        authPassword.setAttribute('autocomplete','current-password');
+      } else {
+        tabSignup.classList.add('active');
+        tabLogin.classList.remove('active');
+        authTitle.textContent = 'Create your account';
+        authSub.textContent = 'Sign up once to unlock Karimi AI Hub.';
+        authSubmit.textContent = 'Sign up';
+        authPassword.setAttribute('autocomplete','new-password');
+      }
     }
-  }
-  tabLogin.addEventListener('click', ()=> setMode('login'));
-  tabSignup.addEventListener('click', ()=> setMode('signup'));
+    tabLogin.addEventListener('click', ()=> setMode('login'));
+    tabSignup.addEventListener('click', ()=> setMode('signup'));
 
-  authForm.addEventListener('submit', function(e){
-    e.preventDefault();
-    authError.textContent = '';
-    authSubmit.disabled = true;
-    const email = authEmail.value.trim();
-    const pass = authPassword.value;
-    const action = mode === 'login'
-      ? auth.signInWithEmailAndPassword(email, pass)
-      : auth.createUserWithEmailAndPassword(email, pass);
-    action.catch(function(err){
-      authError.textContent = friendlyError(err.code);
-    }).finally(function(){
-      authSubmit.disabled = false;
+    authForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      authError.textContent = '';
+      authSubmit.disabled = true;
+      const email = authEmail.value.trim();
+      const pass = authPassword.value;
+      const action = mode === 'login'
+        ? auth.signInWithEmailAndPassword(email, pass)
+        : auth.createUserWithEmailAndPassword(email, pass);
+      action.catch(function(err){
+        authError.textContent = friendlyError(err.code);
+      }).finally(function(){
+        authSubmit.disabled = false;
+      });
     });
-  });
 
-  function friendlyError(code){
-    switch(code){
-      case 'auth/email-already-in-use': return 'This email already has an account — try logging in instead.';
-      case 'auth/invalid-email': return 'That email address looks invalid.';
-      case 'auth/weak-password': return 'Password should be at least 6 characters.';
-      case 'auth/user-not-found':
-      case 'auth/wrong-password':
-      case 'auth/invalid-credential': return 'Incorrect email or password.';
-      default: return 'Something went wrong. Please try again.';
+    function friendlyError(code){
+      switch(code){
+        case 'auth/email-already-in-use': return 'This email already has an account — try logging in instead.';
+        case 'auth/invalid-email': return 'That email address looks invalid.';
+        case 'auth/weak-password': return 'Password should be at least 6 characters.';
+        case 'auth/user-not-found':
+        case 'auth/wrong-password':
+        case 'auth/invalid-credential': return 'Incorrect email or password.';
+        case 'auth/unauthorized-domain': return 'This website address is not yet authorized — contact the site owner.';
+        default: return 'Something went wrong. Please try again.';
+      }
     }
+
+    signOutBtn.addEventListener('click', function(){
+      auth.signOut();
+    });
+
+    auth.onAuthStateChanged(function(user){
+      authLoading.hidden = true;
+      if(user){
+        authGate.hidden = true;
+        app.hidden = false;
+        userEmail.textContent = user.email;
+      } else {
+        app.hidden = true;
+        authGate.hidden = false;
+      }
+    });
   }
-
-  signOutBtn.addEventListener('click', function(){
-    auth.signOut();
-  });
-
-  auth.onAuthStateChanged(function(user){
-    authLoading.hidden = true;
-    if(user){
-      authGate.hidden = true;
-      app.hidden = false;
-      userEmail.textContent = user.email;
-    } else {
-      app.hidden = true;
-      authGate.hidden = false;
-    }
-  });
 </script>
 </body>
 </html>
