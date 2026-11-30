@@ -7,12 +7,12 @@
 <meta name="description" content="Karimi AI Hub is a free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion — built by Shahim Jan Karimi, student at Badakhshan University.">
 <meta name="keywords" content="AI hub, Claude, ChatGPT, Gemini, Grok, Kimi, Notion, AI tools, Shahim Jan Karimi, Badakhshan University">
 <meta name="author" content="Shahim Jan Karimi">
-<link rel="canonical" href="https://shahimkarimi33-source.github.io/">
+<link rel="canonical" href="https://karimiaihub.me/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Karimi AI Hub — One Place for Every AI Assistant">
 <meta property="og:description" content="A free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion.">
-<meta property="og:url" content="https://shahimkarimi33-source.github.io/">
-<meta property="og:image" content="https://shahimkarimi33-source.github.io/assets/IMG20260704131116.jpg">
+<meta property="og:url" content="https://karimiaihub.me/">
+<meta property="og:image" content="https://karimiaihub.me/assets/IMG20260704131116.jpg">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b3df5'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Karimi AI Hub",
-  "url": "https://shahimkarimi33-source.github.io/",
+  "url": "https://karimiaihub.me/",
   "author": {
     "@type": "Person",
     "name": "Shahim Jan Karimi"
@@ -603,6 +603,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       const key = el.getAttribute('data-i18n');
       if(dict[key] !== undefined) el.innerHTML = dict[key];
     });
+    // keep submit button text in sync with current mode
     if(typeof mode !== 'undefined'){
       authSubmit.textContent = mode === 'login' ? dict.loginBtn : dict.signupBtn;
       authTitle.textContent = mode === 'login' ? dict.authWelcomeTitle : dict.authCreateTitle;
