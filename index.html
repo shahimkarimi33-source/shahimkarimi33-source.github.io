@@ -186,6 +186,26 @@ html[dir="rtl"] .arrow{transform:scaleX(-1);}
 }
 .share-btn:active{transform:scale(.98);}
 @media (hover:hover){.share-btn:hover{border-color:var(--accent);}}
+.suggest-box{
+  margin-top:1rem;padding:1.1rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;
+}
+.suggest-box textarea{
+  width:100%;min-height:90px;resize:vertical;
+  font-family:var(--font-body);font-size:.92rem;
+  padding:.7rem .8rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--fg);margin-bottom:.7rem;
+}
+.suggest-btn{
+  width:100%;padding:.7rem;border:none;border-radius:10px;
+  background:var(--accent);color:var(--accent-fg);
+  font-family:var(--font-body);font-weight:600;font-size:.9rem;
+  transition:opacity .12s ease,transform .12s ease;
+}
+.suggest-btn:active{transform:scale(.98);}
+.suggest-status{font-size:.82rem;margin:.6rem 0 0;min-height:1.1em;color:var(--muted);}
+.suggest-status.success{color:#1f9d55;}
+.suggest-status.error{color:#d6485f;}
 footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
 #authGate{
   position:fixed;inset:0;z-index:50;
@@ -389,6 +409,13 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
     </div>
   </div>
 
+  <h2 data-i18n="sectionSuggest">Suggestions</h2>
+  <div class="suggest-box">
+    <textarea id="suggestText" data-i18n-placeholder="suggestPlaceholder" placeholder="What should we add next?"></textarea>
+    <button type="button" class="suggest-btn" id="suggestBtn" data-i18n="suggestBtn">Send suggestion</button>
+    <p class="suggest-status" id="suggestStatus"></p>
+  </div>
+
   <h2 data-i18n="sectionAbout">About</h2>
   <div class="about">
     <img class="avatar" src="assets/IMG20260704131116.jpg" alt="Shahim Jan Karimi">
@@ -417,6 +444,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
 
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-app-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
 <script>
   const firebaseConfig = {
     apiKey: "AIzaSyB7uE8UNykxLtCRKUearYZyCoSz_VLrTW8",
@@ -447,7 +475,9 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       eyebrow:"Karimi AI Hub", h1:"Every AI assistant, one tap away",
       sub:"A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer.",
       visitsLabel:"visits", toolsLabel:"AI tools",
-      sectionLaunch:"Launch", sectionUpdates:"Updates", sectionAbout:"About",
+      sectionLaunch:"Launch", sectionUpdates:"Updates", sectionAbout:"About", sectionSuggest:"Suggestions",
+      suggestPlaceholder:"What should we add next?", suggestBtn:"Send suggestion",
+      suggestSent:"Thanks! Your suggestion was sent.", suggestEmpty:"Write something first.", suggestError:"Could not send it, try again.",
       descClaude:"Anthropic · writing, research, code", whyClaude:"Best for careful writing, long documents and thinking things through.",
       descChatGPT:"OpenAI · general assistant", whyChatGPT:"A solid all-rounder for everyday questions and quick tasks.",
       descGemini:"Google · search-linked assistant", whyGemini:"Handy when you want answers connected to live Google search.",
@@ -484,7 +514,9 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       eyebrow:"کریمی AI هاب", h1:"همه‌ی دستیارهای هوش مصنوعی، در یک ضربه",
       sub:"یک راه‌انداز رایگان برای ابزارهای هوش مصنوعی و فضای کاری‌ای که هر روز استفاده می‌کنم — هرکدام را فوراً از گوشی یا کامپیوترت باز کن.",
       visitsLabel:"بازدید", toolsLabel:"ابزار هوش مصنوعی",
-      sectionLaunch:"راه‌اندازی", sectionUpdates:"تازه‌ها", sectionAbout:"درباره",
+      sectionLaunch:"راه‌اندازی", sectionUpdates:"تازه‌ها", sectionAbout:"درباره", sectionSuggest:"پیشنهادات",
+      suggestPlaceholder:"چه چیزی رو اضافه کنیم؟", suggestBtn:"ارسال پیشنهاد",
+      suggestSent:"ممنون! پیشنهادت ارسال شد.", suggestEmpty:"اول یک چیزی بنویس.", suggestError:"ارسال نشد، دوباره تلاش کن.",
       descClaude:"Anthropic · نوشتن، پژوهش، کدنویسی", whyClaude:"بهترین گزینه برای نوشتن دقیق، سندهای طولانی و فکر کردن عمیق.",
       descChatGPT:"OpenAI · دستیار همه‌کاره", whyChatGPT:"یک دستیار قوی برای سوالات روزمره و کارهای سریع.",
       descGemini:"Google · دستیار متصل به جستجو", whyGemini:"مفید وقتی پاسخ‌ها را می‌خواهی مستقیم از جستجوی گوگل بگیری.",
@@ -521,7 +553,9 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       eyebrow:"کریمي AI هب", h1:"هر هوښیار مرستیال، په یوه ټکي کې",
       sub:"د هغو AI وسیلو او کاري ځای لپاره وړیا پیل کوونکی چې هره ورځ یې کاروم — هره یوه یې سمدلاسه له خپل ګرځنده تلیفون یا کمپیوټر څخه خلاص کړئ.",
       visitsLabel:"لیدنې", toolsLabel:"AI وسیلې",
-      sectionLaunch:"پیل کول", sectionUpdates:"تازه خبرونه", sectionAbout:"زما په اړه",
+      sectionLaunch:"پیل کول", sectionUpdates:"تازه خبرونه", sectionAbout:"زما په اړه", sectionSuggest:"وړاندیزونه",
+      suggestPlaceholder:"بل څه دې اضافه کړو؟", suggestBtn:"وړاندیز لیږل",
+      suggestSent:"مننه! ستاسو وړاندیز ولېږل شو.", suggestEmpty:"لومړی یو څه ولیکئ.", suggestError:"ونه لیږل شو، بیا هڅه وکړئ.",
       descClaude:"Anthropic · لیکنه، څېړنه، کوډ", whyClaude:"د دقیقې لیکنې، اوږدو اسنادو او ژورې فکر کولو لپاره غوره.",
       descChatGPT:"OpenAI · عمومي مرستیال", whyChatGPT:"د ورځنیو پوښتنو او چټکو کارونو لپاره ښه انتخاب.",
       descGemini:"Google · د لټون سره تړلی مرستیال", whyGemini:"ګټور کله چې غواړئ ځوابونه له ګوګل لټون سره تړلي وي.",
@@ -558,7 +592,9 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       eyebrow:"كريمي AI هاب", h1:"كل مساعد ذكاء اصطناعي، بضغطة واحدة",
       sub:"منصة مجانية لفتح أدوات الذكاء الاصطناعي التي أستخدمها يومياً — افتح أياً منها فوراً من هاتفك أو حاسوبك.",
       visitsLabel:"زيارة", toolsLabel:"أدوات ذكاء اصطناعي",
-      sectionLaunch:"الإطلاق", sectionUpdates:"آخر التحديثات", sectionAbout:"نبذة",
+      sectionLaunch:"الإطلاق", sectionUpdates:"آخر التحديثات", sectionAbout:"نبذة", sectionSuggest:"اقتراحات",
+      suggestPlaceholder:"ما الذي يجب أن نضيفه؟", suggestBtn:"إرسال اقتراح",
+      suggestSent:"شكراً! تم إرسال اقتراحك.", suggestEmpty:"اكتب شيئاً أولاً.", suggestError:"تعذّر الإرسال، حاول مرة أخرى.",
       descClaude:"Anthropic · كتابة وبحث وبرمجة", whyClaude:"الأفضل للكتابة الدقيقة والمستندات الطويلة والتفكير المتعمق.",
       descChatGPT:"OpenAI · مساعد عام", whyChatGPT:"خيار قوي للأسئلة اليومية والمهام السريعة.",
       descGemini:"Google · مساعد متصل بالبحث", whyGemini:"مفيد عندما تريد إجابات مرتبطة ببحث جوجل المباشر.",
@@ -602,6 +638,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
     document.querySelectorAll('[data-i18n]').forEach(function(el){
       const key = el.getAttribute('data-i18n');
       if(dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+      const key = el.getAttribute('data-i18n-placeholder');
+      if(dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
     });
     // keep submit button text in sync with current mode
     if(typeof mode !== 'undefined'){
@@ -652,6 +692,9 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
   const authLangBtn = document.getElementById('authLangBtn');
   const langMenu = document.getElementById('langMenu');
   const forgotBtn = document.getElementById('forgotBtn');
+  const suggestText = document.getElementById('suggestText');
+  const suggestBtn = document.getElementById('suggestBtn');
+  const suggestStatus = document.getElementById('suggestStatus');
 
   function showToast(msg){
     toast.textContent = msg;
@@ -717,6 +760,34 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
   } else {
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
+    const db = firebase.firestore();
+
+    suggestBtn.addEventListener('click', function(){
+      const dict = I18N[currentLang];
+      const text = suggestText.value.trim();
+      suggestStatus.classList.remove('success','error');
+      if(!text){
+        suggestStatus.classList.add('error');
+        suggestStatus.textContent = dict.suggestEmpty;
+        return;
+      }
+      const user = auth.currentUser;
+      suggestBtn.disabled = true;
+      db.collection('suggestions').add({
+        text: text,
+        email: user ? user.email : null,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function(){
+        suggestText.value = '';
+        suggestStatus.classList.add('success');
+        suggestStatus.textContent = dict.suggestSent;
+      }).catch(function(){
+        suggestStatus.classList.add('error');
+        suggestStatus.textContent = dict.suggestError;
+      }).finally(function(){
+        suggestBtn.disabled = false;
+      });
+    });
 
     var mode = 'login';
     function setMode(next){
