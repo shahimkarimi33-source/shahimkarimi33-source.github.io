@@ -12,8 +12,11 @@
 <meta property="og:title" content="Karimi AI Hub — One Place for Every AI Assistant">
 <meta property="og:description" content="A free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion.">
 <meta property="og:url" content="https://karimiaihub.me/">
-<meta property="og:image" content="https://karimiaihub.me/assets/IMG20260704131116.jpg">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://karimiaihub.me/assets/og-share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://karimiaihub.me/assets/og-share.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b3df5'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
 {
@@ -120,6 +123,11 @@ h1{font-family:var(--font-display);font-size:2.1rem;line-height:1.15;margin:0 0 
 }
 .stat-pill b{color:var(--fg);font-family:var(--font-display);}
 h2{font-family:var(--font-display);font-size:1.1rem;margin:2.2rem 0 1rem;}
+.cat-label{
+  font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--muted);margin:1.3rem 0 .5rem;font-weight:600;
+}
+.cat-label:first-of-type{margin-top:0;}
 .list{display:flex;flex-direction:column;gap:.6rem;}
 .tool{
   display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;
@@ -187,6 +195,7 @@ html[dir="rtl"] .arrow{transform:scaleX(-1);}
 }
 .share-btn:active{transform:scale(.98);}
 @media (hover:hover){.share-btn:hover{border-color:var(--accent);}}
+.why-site{margin:.7rem 0 0;font-size:.86rem;color:var(--muted);line-height:1.5;max-width:46ch;}
 .suggest-box{
   margin-top:1rem;padding:1.1rem;background:var(--surface);
   border:1px solid var(--border);border-radius:14px;
@@ -327,15 +336,18 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       </div>
     </div>
     <p class="eyebrow" data-i18n="eyebrow">Karimi AI Hub</p>
-    <h1 data-i18n="h1">Every AI assistant, one tap away</h1>
-    <p class="sub" data-i18n="sub">A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer.</p>
+    <h1 data-i18n="h1">Every great AI, one simple tap away</h1>
+    <p class="sub" data-i18n="sub">Stop juggling a dozen tabs. Claude, ChatGPT, Gemini, Perplexity and more of the best AI tools on earth — all in one free, fast hub.</p>
+    <p class="why-site" data-i18n="whySite">No ads, no clutter, no sign-up wall — just the tools you need, organized so you find the right one in seconds.</p>
     <div class="stat-row">
       <span class="stat-pill">👁 <b id="visitCount">—</b> <span data-i18n="visitsLabel">visits</span></span>
-      <span class="stat-pill">🛠 <b>6</b> <span data-i18n="toolsLabel">AI tools</span></span>
+      <span class="stat-pill">🛠 <b id="toolCount">13</b> <span data-i18n="toolsLabel">AI tools</span></span>
     </div>
   </header>
 
   <h2 data-i18n="sectionLaunch">Launch</h2>
+
+  <p class="cat-label" data-i18n="catWriting">Writing &amp; research</p>
   <div class="list">
     <a class="tool" style="animation-delay:.02s" href="https://claude.ai" target="_blank" rel="noopener">
       <div class="mono" style="background:#d97757">C</div>
@@ -346,7 +358,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       </div>
       <span class="arrow">↗</span>
     </a>
-    <a class="tool" style="animation-delay:.07s" href="https://chat.openai.com" target="_blank" rel="noopener">
+    <a class="tool" style="animation-delay:.05s" href="https://chat.openai.com" target="_blank" rel="noopener">
       <div class="mono" style="background:#10a37f">G</div>
       <div class="body">
         <p class="name">ChatGPT</p>
@@ -355,7 +367,7 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       </div>
       <span class="arrow">↗</span>
     </a>
-    <a class="tool" style="animation-delay:.12s" href="https://gemini.google.com" target="_blank" rel="noopener">
+    <a class="tool" style="animation-delay:.08s" href="https://gemini.google.com" target="_blank" rel="noopener">
       <div class="mono" style="background:#4b73f0">G</div>
       <div class="body">
         <p class="name">Gemini</p>
@@ -364,16 +376,34 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       </div>
       <span class="arrow">↗</span>
     </a>
-    <a class="tool" style="animation-delay:.17s" href="https://grok.com" target="_blank" rel="noopener">
-      <div class="mono" style="background:#1a1a1a">X</div>
+    <a class="tool" style="animation-delay:.11s" href="https://www.perplexity.ai" target="_blank" rel="noopener">
+      <div class="mono" style="background:#20808d">P</div>
       <div class="body">
-        <p class="name">Grok</p>
-        <p class="desc" data-i18n="descGrok">xAI · real-time, X-integrated</p>
-        <p class="why" data-i18n="whyGrok">Good for current events and what's trending right now.</p>
+        <p class="name">Perplexity</p>
+        <p class="desc" data-i18n="descPerplexity">AI search engine with sources</p>
+        <p class="why" data-i18n="whyPerplexity">Great when you want a sourced, fact-checked answer, not just a guess.</p>
       </div>
       <span class="arrow">↗</span>
     </a>
-    <a class="tool" style="animation-delay:.22s" href="https://kimi.moonshot.cn" target="_blank" rel="noopener">
+    <a class="tool" style="animation-delay:.14s" href="https://chat.deepseek.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#4d6bfe">D</div>
+      <div class="body">
+        <p class="name">DeepSeek</p>
+        <p class="desc" data-i18n="descDeepSeek">Free, strong at reasoning &amp; code</p>
+        <p class="why" data-i18n="whyDeepSeek">A powerful free option for tough problems and programming.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.17s" href="https://chat.qwen.ai" target="_blank" rel="noopener">
+      <div class="mono" style="background:#6a35ff">Q</div>
+      <div class="body">
+        <p class="name">Qwen</p>
+        <p class="desc" data-i18n="descQwen">Alibaba · multilingual assistant</p>
+        <p class="why" data-i18n="whyQwen">Handles many languages well, including Dari and Pashto.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.20s" href="https://kimi.moonshot.cn" target="_blank" rel="noopener">
       <div class="mono" style="background:#2b2e8c">K</div>
       <div class="body">
         <p class="name">Kimi</p>
@@ -382,12 +412,73 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       </div>
       <span class="arrow">↗</span>
     </a>
-    <a class="tool" style="animation-delay:.27s" href="https://notion.so" target="_blank" rel="noopener">
+  </div>
+
+  <p class="cat-label" data-i18n="catRealtime">Real-time &amp; current events</p>
+  <div class="list">
+    <a class="tool" style="animation-delay:.23s" href="https://grok.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#1a1a1a">X</div>
+      <div class="body">
+        <p class="name">Grok</p>
+        <p class="desc" data-i18n="descGrok">xAI · real-time, X-integrated</p>
+        <p class="why" data-i18n="whyGrok">Good for current events and what's trending right now.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+
+  <p class="cat-label" data-i18n="catImage">Image &amp; design</p>
+  <div class="list">
+    <a class="tool" style="animation-delay:.26s" href="https://www.midjourney.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#2b2b2b">M</div>
+      <div class="body">
+        <p class="name">Midjourney</p>
+        <p class="desc" data-i18n="descMidjourney">High-quality AI image generation</p>
+        <p class="why" data-i18n="whyMidjourney">Best for striking, artistic images and posters.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.29s" href="https://leonardo.ai" target="_blank" rel="noopener">
+      <div class="mono" style="background:#ff7a59">L</div>
+      <div class="body">
+        <p class="name">Leonardo.Ai</p>
+        <p class="desc" data-i18n="descLeonardo">AI image generation, free tier</p>
+        <p class="why" data-i18n="whyLeonardo">A free way to start generating images without paying first.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+
+  <p class="cat-label" data-i18n="catProductivity">Productivity &amp; presentations</p>
+  <div class="list">
+    <a class="tool" style="animation-delay:.32s" href="https://notion.so" target="_blank" rel="noopener">
       <div class="mono" style="background:#17161a">N</div>
       <div class="body">
         <p class="name">Notion</p>
         <p class="desc" data-i18n="descNotion">Docs, notes &amp; AI workspace</p>
         <p class="why" data-i18n="whyNotion">Where I keep notes, plans and documents organized.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.35s" href="https://gamma.app" target="_blank" rel="noopener">
+      <div class="mono" style="background:#6c4bf4">Ga</div>
+      <div class="body">
+        <p class="name">Gamma</p>
+        <p class="desc" data-i18n="descGamma">AI-made slide decks &amp; docs</p>
+        <p class="why" data-i18n="whyGamma">Turns a few lines of text into a finished presentation fast.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+  </div>
+
+  <p class="cat-label" data-i18n="catCoding">Coding</p>
+  <div class="list">
+    <a class="tool" style="animation-delay:.38s" href="https://v0.dev" target="_blank" rel="noopener">
+      <div class="mono" style="background:#000000">v0</div>
+      <div class="body">
+        <p class="name">v0</p>
+        <p class="desc" data-i18n="descV0">Vercel · build apps from text</p>
+        <p class="why" data-i18n="whyV0">Describe an app or page in words and it writes the code for you.</p>
       </div>
       <span class="arrow">↗</span>
     </a>
@@ -406,6 +497,10 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
     <div class="update">
       <time>Nov 2026</time>
       <p data-i18n="update3">Added dark mode, a share button, a visit counter and support for several languages.</p>
+    </div>
+    <div class="update">
+      <time>Dec 2026</time>
+      <p data-i18n="update4">Removed the login wall, added 7 more AI tools organized by category, and a user suggestions box.</p>
     </div>
   </div>
 
@@ -472,22 +567,33 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       emailLabel:"Email", passwordLabel:"Password",
       loginBtn:"Log in", signupBtn:"Sign up",
       loadingText:"Loading…", retryBtn:"Retry",
-      eyebrow:"Karimi AI Hub", h1:"Every AI assistant, one tap away",
-      sub:"A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer.",
+      eyebrow:"Karimi AI Hub", h1:"Every great AI, one simple tap away",
+      sub:"Stop juggling a dozen tabs. Claude, ChatGPT, Gemini, Perplexity and more of the best AI tools on earth — all in one free, fast hub.",
+      whySite:"No ads, no clutter, no sign-up wall — just the tools you need, organized so you find the right one in seconds.",
       visitsLabel:"visits", toolsLabel:"AI tools",
       sectionLaunch:"Launch", sectionUpdates:"Updates", sectionAbout:"About", sectionSuggest:"Suggestions",
+      catWriting:"Writing &amp; research", catRealtime:"Real-time &amp; current events", catImage:"Image &amp; design",
+      catProductivity:"Productivity &amp; presentations", catCoding:"Coding",
       suggestPlaceholder:"What should we add next?", suggestBtn:"Send suggestion",
       suggestSent:"Thanks! Your suggestion was sent.", suggestEmpty:"Write something first.", suggestError:"Could not send it, try again.",
       suggestLoginRequired:"Log in first to send a suggestion.",
       descClaude:"Anthropic · writing, research, code", whyClaude:"Best for careful writing, long documents and thinking things through.",
       descChatGPT:"OpenAI · general assistant", whyChatGPT:"A solid all-rounder for everyday questions and quick tasks.",
       descGemini:"Google · search-linked assistant", whyGemini:"Handy when you want answers connected to live Google search.",
+      descPerplexity:"AI search engine with sources", whyPerplexity:"Great when you want a sourced, fact-checked answer, not just a guess.",
+      descDeepSeek:"Free, strong at reasoning &amp; code", whyDeepSeek:"A powerful free option for tough problems and programming.",
+      descQwen:"Alibaba · multilingual assistant", whyQwen:"Handles many languages well, including Dari and Pashto.",
       descGrok:"xAI · real-time, X-integrated", whyGrok:"Good for current events and what's trending right now.",
       descKimi:"Moonshot AI · long-context chat", whyKimi:"Useful for feeding in very long texts or documents at once.",
+      descMidjourney:"High-quality AI image generation", whyMidjourney:"Best for striking, artistic images and posters.",
+      descLeonardo:"AI image generation, free tier", whyLeonardo:"A free way to start generating images without paying first.",
       descNotion:"Docs, notes &amp; AI workspace", whyNotion:"Where I keep notes, plans and documents organized.",
+      descGamma:"AI-made slide decks &amp; docs", whyGamma:"Turns a few lines of text into a finished presentation fast.",
+      descV0:"Vercel · build apps from text", whyV0:"Describe an app or page in words and it writes the code for you.",
       update1:"Launched Karimi AI Hub with one-tap access to Claude, ChatGPT, Gemini, Grok, Kimi and Notion.",
       update2:"Added account sign-up/login so the hub works like a real website, plus a short description for each tool.",
       update3:"Added dark mode, a share button, a visit counter and support for several languages.",
+      update4:"Removed the login wall, added 7 more AI tools organized by category, and a user suggestions box.",
       aboutRole:"student in the English Literature Department at Badakhshan University.",
       aboutP2:"I built this page to keep the AI tools I rely on in one place, and to share it with anyone who wants the same shortcut.",
       aboutP3:"Got feedback, a suggestion, or just want to say hi? Reach me directly:",
@@ -512,22 +618,33 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       emailLabel:"ایمیل", passwordLabel:"رمز عبور",
       loginBtn:"ورود", signupBtn:"ثبت‌نام",
       loadingText:"در حال بارگذاری…", retryBtn:"تلاش دوباره",
-      eyebrow:"کریمی AI هاب", h1:"همه‌ی دستیارهای هوش مصنوعی، در یک ضربه",
-      sub:"یک راه‌انداز رایگان برای ابزارهای هوش مصنوعی و فضای کاری‌ای که هر روز استفاده می‌کنم — هرکدام را فوراً از گوشی یا کامپیوترت باز کن.",
+      eyebrow:"کریمی AI هاب", h1:"هر هوش مصنوعی بزرگ، در یک ضربه‌ی ساده",
+      sub:"دیگه لازم نیست ده‌ها تب باز کنی. Claude، ChatGPT، Gemini، Perplexity و بهترین ابزارهای هوش مصنوعی دنیا، همه در یک هاب رایگان و سریع.",
+      whySite:"بدون تبلیغ، بدون شلوغی، بدون اجبار به ثبت‌نام — فقط ابزارهایی که لازم داری، دسته‌بندی‌شده تا در چند ثانیه پیدایش کنی.",
       visitsLabel:"بازدید", toolsLabel:"ابزار هوش مصنوعی",
       sectionLaunch:"راه‌اندازی", sectionUpdates:"تازه‌ها", sectionAbout:"درباره", sectionSuggest:"پیشنهادات",
+      catWriting:"نوشتن و پژوهش", catRealtime:"لحظه‌ای و اخبار", catImage:"تصویر و طراحی",
+      catProductivity:"بهره‌وری و ارائه", catCoding:"کدنویسی",
       suggestPlaceholder:"چه چیزی رو اضافه کنیم؟", suggestBtn:"ارسال پیشنهاد",
       suggestSent:"ممنون! پیشنهادت ارسال شد.", suggestEmpty:"اول یک چیزی بنویس.", suggestError:"ارسال نشد، دوباره تلاش کن.",
       suggestLoginRequired:"اول وارد حساب شو، بعد پیشنهاد بفرست.",
       descClaude:"Anthropic · نوشتن، پژوهش، کدنویسی", whyClaude:"بهترین گزینه برای نوشتن دقیق، سندهای طولانی و فکر کردن عمیق.",
       descChatGPT:"OpenAI · دستیار همه‌کاره", whyChatGPT:"یک دستیار قوی برای سوالات روزمره و کارهای سریع.",
       descGemini:"Google · دستیار متصل به جستجو", whyGemini:"مفید وقتی پاسخ‌ها را می‌خواهی مستقیم از جستجوی گوگل بگیری.",
+      descPerplexity:"موتور جستجوی هوش مصنوعی با منبع", whyPerplexity:"عالی وقتی پاسخ مستند و قابل بررسی می‌خواهی، نه فقط حدس.",
+      descDeepSeek:"رایگان، قوی در استدلال و کدنویسی", whyDeepSeek:"گزینه‌ی رایگان قدرتمند برای مسائل سخت و برنامه‌نویسی.",
+      descQwen:"Alibaba · دستیار چندزبانه", whyQwen:"با زبان‌های زیادی از جمله دری و پشتو خوب کار می‌کند.",
       descGrok:"xAI · لحظه‌ای و متصل به X", whyGrok:"مناسب برای اخبار لحظه‌ای و آنچه الان داغ است.",
       descKimi:"Moonshot AI · گفتگوی متن‌های طولانی", whyKimi:"مفید برای وارد کردن متن‌ها یا سندهای خیلی طولانی یکجا.",
+      descMidjourney:"تولید تصویر هوش مصنوعی با کیفیت بالا", whyMidjourney:"بهترین برای تصاویر هنری و پوسترهای چشم‌گیر.",
+      descLeonardo:"تولید تصویر هوش مصنوعی، نسخه‌ی رایگان", whyLeonardo:"راهی رایگان برای شروع ساخت تصویر بدون پرداخت.",
       descNotion:"سند، یادداشت و فضای کاری هوشمند", whyNotion:"جایی که یادداشت‌ها، برنامه‌ها و سندهایم را منظم نگه می‌دارم.",
+      descGamma:"ساخت ارائه و سند با هوش مصنوعی", whyGamma:"چند خط متن را سریع به یک ارائه‌ی کامل تبدیل می‌کند.",
+      descV0:"Vercel · ساخت اپ از روی متن", whyV0:"یک اپ یا صفحه را با کلمات توضیح بده تا کدش را برایت بنویسد.",
       update1:"راه‌اندازی Karimi AI Hub با دسترسی یک‌ضربه‌ای به Claude، ChatGPT، Gemini، Grok، Kimi و Notion.",
       update2:"افزودن ثبت‌نام و ورود حساب کاربری تا سایت مثل یک وب‌سایت واقعی کار کند، همراه با توضیح کوتاه برای هر ابزار.",
       update3:"افزودن حالت تاریک، دکمه‌ی اشتراک‌گذاری، شمارنده‌ی بازدید و پشتیبانی از چند زبان.",
+      update4:"حذف اجبار لاگین، افزودن ۷ ابزار هوش مصنوعی بیشتر با دسته‌بندی، و بخش پیشنهادات کاربران.",
       aboutRole:"دانشجوی دیپارتمنت ادبیات انگلیسی در دانشگاه بدخشان.",
       aboutP2:"این صفحه را ساختم تا ابزارهای هوش مصنوعی‌ای که استفاده می‌کنم را یک‌جا داشته باشم و با هرکسی که همین میانبر را می‌خواهد، به اشتراک بگذارم.",
       aboutP3:"نظر، پیشنهاد داری یا فقط می‌خواهی سلام بدهی؟ مستقیم باهام تماس بگیر:",
@@ -552,22 +669,33 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       emailLabel:"بریښنالیک", passwordLabel:"پټنوم",
       loginBtn:"ننوتل", signupBtn:"نوم لیکنه",
       loadingText:"بار کېږي…", retryBtn:"بیا هڅه",
-      eyebrow:"کریمي AI هب", h1:"هر هوښیار مرستیال، په یوه ټکي کې",
-      sub:"د هغو AI وسیلو او کاري ځای لپاره وړیا پیل کوونکی چې هره ورځ یې کاروم — هره یوه یې سمدلاسه له خپل ګرځنده تلیفون یا کمپیوټر څخه خلاص کړئ.",
+      eyebrow:"کریمي AI هب", h1:"هر لوی هوښیار مرستیال، په یو ساده ټکي کې",
+      sub:"نور د لسګونو ټابونو سره مه ګوزار کوئ. Claude، ChatGPT، Gemini، Perplexity او نور غوره AI وسیلې، ټول په یو وړیا او چټک هب کې.",
+      whySite:"هیڅ اعلان، هیڅ ګډوډي، هیڅ اړ ثبت نوم نه — یوازې هغه وسیلې چې اړتیا لرئ، ډلبندي شوي ترڅو یې په ثانیو کې ومومئ.",
       visitsLabel:"لیدنې", toolsLabel:"AI وسیلې",
       sectionLaunch:"پیل کول", sectionUpdates:"تازه خبرونه", sectionAbout:"زما په اړه", sectionSuggest:"وړاندیزونه",
+      catWriting:"لیکنه او څېړنه", catRealtime:"سمدستي او خبرونه", catImage:"انځور او ډیزاین",
+      catProductivity:"کارآمدتوب او وړاندیزونه", catCoding:"کوډ لیکل",
       suggestPlaceholder:"بل څه دې اضافه کړو؟", suggestBtn:"وړاندیز لیږل",
       suggestSent:"مننه! ستاسو وړاندیز ولېږل شو.", suggestEmpty:"لومړی یو څه ولیکئ.", suggestError:"ونه لیږل شو، بیا هڅه وکړئ.",
       suggestLoginRequired:"لومړی ننوځئ، بیا وړاندیز ولېږئ.",
       descClaude:"Anthropic · لیکنه، څېړنه، کوډ", whyClaude:"د دقیقې لیکنې، اوږدو اسنادو او ژورې فکر کولو لپاره غوره.",
       descChatGPT:"OpenAI · عمومي مرستیال", whyChatGPT:"د ورځنیو پوښتنو او چټکو کارونو لپاره ښه انتخاب.",
       descGemini:"Google · د لټون سره تړلی مرستیال", whyGemini:"ګټور کله چې غواړئ ځوابونه له ګوګل لټون سره تړلي وي.",
+      descPerplexity:"د سرچینو سره AI لټون انجن", whyPerplexity:"ښه کله چې د سرچینې سره تایید شوی ځواب غواړئ، نه یوازې اټکل.",
+      descDeepSeek:"وړیا، په استدلال او کوډ کې قوي", whyDeepSeek:"د سختو ستونزو او پروګرام لیکلو لپاره یو قوي وړیا انتخاب.",
+      descQwen:"Alibaba · څو ژبیز مرستیال", whyQwen:"له ډېرو ژبو سره ښه کار کوي، پشمول دري او پښتو.",
       descGrok:"xAI · سمدستي، له X سره تړلی", whyGrok:"د اوسنیو پیښو او هغه څه لپاره ښه چې اوس مهال مشهور دي.",
       descKimi:"Moonshot AI · اوږد متن چیت", whyKimi:"د ډېرو اوږدو متنونو یا اسنادو لپاره ګټور.",
+      descMidjourney:"د لوړ کیفیت AI انځور جوړونه", whyMidjourney:"د ښکلو هنري انځورونو او پوسترونو لپاره غوره.",
+      descLeonardo:"AI انځور جوړونه، وړیا کچه", whyLeonardo:"د انځور جوړولو پیل کولو لپاره وړیا لاره، پرته له پیسو ورکولو.",
       descNotion:"اسناد، یادښتونه او هوښیار کاري ځای", whyNotion:"هغه ځای چېرته چې زما یادښتونه، پلانونه او اسناد منظم دي.",
+      descGamma:"د AI سره د سلایډونو او اسنادو جوړول", whyGamma:"څو کرښې متن په چټکۍ سره بشپړ وړاندیز ته بدلوي.",
+      descV0:"Vercel · د متن څخه اپلیکیشن جوړول", whyV0:"یو اپ یا پاڼه په کلمو کې تشریح کړئ، دا به یې کوډ تاسو ته ولیکي.",
       update1:"د Karimi AI Hub پیل سره د Claude، ChatGPT، Gemini، Grok، Kimi او Notion یوه ټکي لاسرسي سره.",
       update2:"د حساب جوړولو/ننوتلو زیاتول ترڅو دا هب د ریښتینې ویبپاڼې په شان کار وکړي.",
       update3:"تیاره حالت، د شریکولو تڼۍ، د لیدنو شمېرونکی او د څو ژبو ملاتړ زیات شو.",
+      update4:"د ننوتلو اړتیا لرې شوه، ۷ نورې AI وسیلې ډلبندي شوې زیاتې شوې، او د کاروونکو د وړاندیزونو برخه اضافه شوه.",
       aboutRole:"د بدخشان پوهنتون، د انګلیسي ادبیاتو څانګې محصل.",
       aboutP2:"دا پاڼه مې جوړه کړه ترڅو هغه AI وسیلې چې کاروم یوځای ولرم او له هر چا سره یې شریکه کړم.",
       aboutP3:"نظر، وړاندیز لرئ یا یوازې سلام ووایاست؟ مستقیم ما سره اړیکه ونیسئ:",
@@ -592,22 +720,33 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
       emailLabel:"البريد الإلكتروني", passwordLabel:"كلمة المرور",
       loginBtn:"تسجيل الدخول", signupBtn:"إنشاء حساب",
       loadingText:"جارٍ التحميل…", retryBtn:"إعادة المحاولة",
-      eyebrow:"كريمي AI هاب", h1:"كل مساعد ذكاء اصطناعي، بضغطة واحدة",
-      sub:"منصة مجانية لفتح أدوات الذكاء الاصطناعي التي أستخدمها يومياً — افتح أياً منها فوراً من هاتفك أو حاسوبك.",
+      eyebrow:"كريمي AI هاب", h1:"كل ذكاء اصطناعي عظيم، بضغطة واحدة بسيطة",
+      sub:"توقف عن التنقل بين عشرات التبويبات. Claude وChatGPT وGemini وPerplexity وأفضل أدوات الذكاء الاصطناعي، كلها في منصة واحدة مجانية وسريعة.",
+      whySite:"بلا إعلانات، بلا فوضى، بلا إجبار على إنشاء حساب — فقط الأدوات التي تحتاجها، منظمة لتجدها خلال ثوانٍ.",
       visitsLabel:"زيارة", toolsLabel:"أدوات ذكاء اصطناعي",
       sectionLaunch:"الإطلاق", sectionUpdates:"آخر التحديثات", sectionAbout:"نبذة", sectionSuggest:"اقتراحات",
+      catWriting:"الكتابة والبحث", catRealtime:"لحظي وأحداث جارية", catImage:"الصور والتصميم",
+      catProductivity:"الإنتاجية والعروض", catCoding:"البرمجة",
       suggestPlaceholder:"ما الذي يجب أن نضيفه؟", suggestBtn:"إرسال اقتراح",
       suggestSent:"شكراً! تم إرسال اقتراحك.", suggestEmpty:"اكتب شيئاً أولاً.", suggestError:"تعذّر الإرسال، حاول مرة أخرى.",
       suggestLoginRequired:"سجّل الدخول أولاً لإرسال اقتراح.",
       descClaude:"Anthropic · كتابة وبحث وبرمجة", whyClaude:"الأفضل للكتابة الدقيقة والمستندات الطويلة والتفكير المتعمق.",
       descChatGPT:"OpenAI · مساعد عام", whyChatGPT:"خيار قوي للأسئلة اليومية والمهام السريعة.",
       descGemini:"Google · مساعد متصل بالبحث", whyGemini:"مفيد عندما تريد إجابات مرتبطة ببحث جوجل المباشر.",
+      descPerplexity:"محرك بحث ذكاء اصطناعي بمصادر", whyPerplexity:"رائع عندما تريد إجابة موثقة بمصادر، لا مجرد تخمين.",
+      descDeepSeek:"مجاني وقوي في الاستدلال والبرمجة", whyDeepSeek:"خيار مجاني قوي للمسائل الصعبة والبرمجة.",
+      descQwen:"Alibaba · مساعد متعدد اللغات", whyQwen:"يتعامل بشكل جيد مع لغات كثيرة، منها الدرية والبشتو.",
       descGrok:"xAI · لحظي ومتصل بـ X", whyGrok:"جيد للأحداث الجارية وما هو رائج الآن.",
       descKimi:"Moonshot AI · محادثة بنصوص طويلة", whyKimi:"مفيد لإدخال نصوص أو مستندات طويلة جداً دفعة واحدة.",
+      descMidjourney:"توليد صور ذكاء اصطناعي عالية الجودة", whyMidjourney:"الأفضل للصور الفنية اللافتة والملصقات.",
+      descLeonardo:"توليد صور ذكاء اصطناعي، نسخة مجانية", whyLeonardo:"طريقة مجانية لبدء توليد الصور دون دفع.",
       descNotion:"مستندات وملاحظات ومساحة عمل ذكية", whyNotion:"حيث أحتفظ بملاحظاتي وخططي ومستنداتي منظمة.",
+      descGamma:"عروض ومستندات بالذكاء الاصطناعي", whyGamma:"يحوّل بضعة أسطر من النص إلى عرض تقديمي كامل بسرعة.",
+      descV0:"Vercel · بناء تطبيقات من نص", whyV0:"صف تطبيقاً أو صفحة بالكلمات، وسيكتب الكود لك.",
       update1:"إطلاق Karimi AI Hub مع وصول بضغطة واحدة إلى Claude وChatGPT وGemini وGrok وKimi وNotion.",
       update2:"إضافة تسجيل الدخول/إنشاء حساب ليعمل الموقع كموقع حقيقي، مع وصف مختصر لكل أداة.",
       update3:"إضافة الوضع الداكن وزر المشاركة وعدّاد الزيارات ودعم عدة لغات.",
+      update4:"إزالة إجبارية تسجيل الدخول، وإضافة 7 أدوات ذكاء اصطناعي جديدة مصنّفة، وصندوق اقتراحات المستخدمين.",
       aboutRole:"طالب في قسم الأدب الإنجليزي بجامعة بدخشان.",
       aboutP2:"صممت هذه الصفحة لتجميع أدوات الذكاء الاصطناعي التي أعتمد عليها في مكان واحد ومشاركتها مع أي شخص يريد نفس الاختصار.",
       aboutP3:"لديك ملاحظة أو اقتراح أو تريد فقط أن تقول مرحباً؟ تواصل معي مباشرة:",
