@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found — Karimi AI Hub</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b3df5'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f3ef; --surface:#ffffff; --fg:#17161a; --muted:#6b6874;
+  --border:#e4e0d8; --accent:#4b3df5; --accent-fg:#ffffff;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121115; --surface:#1b1a20; --fg:#f2f1f5; --muted:#9a97a3;
+    --border:#2c2a33; --accent:#8b7dff; --accent-fg:#121115; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121115; --surface:#1b1a20; --fg:#f2f1f5; --muted:#9a97a3;
+  --border:#2c2a33; --accent:#8b7dff; --accent-fg:#121115; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:1.5rem max(16px, env(safe-area-inset-left,0px)) max(16px, env(safe-area-inset-bottom,0px)) max(16px, env(safe-area-inset-right,0px));
+  text-align:center;
+}
+html[dir="rtl"] body{font-family:'Vazirmatn','Inter',system-ui,sans-serif;}
+.card{max-width:420px;}
+.logo{
+  width:64px;height:64px;border-radius:16px;margin:0 auto 1.6rem;
+  background:linear-gradient(135deg,var(--accent),#d97757);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:1.8rem;
+}
+.code{font-family:var(--font-display);font-weight:700;font-size:4.2rem;margin:0;letter-spacing:-.02em;}
+h1{font-family:var(--font-display);font-size:1.3rem;margin:.6rem 0 .5rem;}
+p{color:var(--muted);font-size:.92rem;line-height:1.6;margin:0 0 1.6rem;}
+a.home{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--accent);color:var(--accent-fg);text-decoration:none;
+  font-weight:600;font-size:.92rem;padding:.75rem 1.4rem;border-radius:12px;
+}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="logo">K</div>
+    <p class="code">404</p>
+    <h1 data-i18n="title">This page doesn't exist</h1>
+    <p data-i18n="sub">The link might be broken, or the page may have moved. Let's get you back to the hub.</p>
+    <a class="home" href="/" data-i18n="home">↗ Back to Karimi AI Hub</a>
+  </div>
+<script>
+  const DICT = {
+    en:{ title:"This page doesn't exist", sub:"The link might be broken, or the page may have moved. Let's get you back to the hub.", home:"↗ Back to Karimi AI Hub" },
+    fa:{ title:"این صفحه وجود نداره", sub:"ممکنه لینک خراب باشه یا صفحه جابجا شده باشه. بیا برگردیم به صفحه‌ی اصلی.", home:"↗ بازگشت به Karimi AI Hub" },
+    ps:{ title:"دا پاڼه شتون نلري", sub:"کیدای شي لینک مات وي یا پاڼه لیږدول شوې وي. راځئ بیرته اصلي پاڼې ته لاړ شو.", home:"↗ بیرته Karimi AI Hub ته" },
+    ar:{ title:"هذه الصفحة غير موجودة", sub:"قد يكون الرابط معطلاً أو تم نقل الصفحة. دعنا نعيدك إلى الصفحة الرئيسية.", home:"↗ العودة إلى Karimi AI Hub" }
+  };
+  const DIRS = { en:"ltr", fa:"rtl", ps:"rtl", ar:"rtl" };
+  let lang = 'en';
+  try{
+    const saved = localStorage.getItem('kaih-lang');
+    if(saved && DICT[saved]) lang = saved;
+    const theme = localStorage.getItem('kaih-theme');
+    if(theme) document.documentElement.setAttribute('data-theme', theme);
+  }catch(e){}
+  const d = DICT[lang];
+  document.documentElement.setAttribute('lang', lang);
+  document.documentElement.setAttribute('dir', DIRS[lang]);
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    const key = el.getAttribute('data-i18n');
+    if(d[key] !== undefined) el.textContent = d[key];
+  });
+</script>
+</body>
+</html>
