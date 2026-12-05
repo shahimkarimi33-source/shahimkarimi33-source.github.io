@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacy Policy — Karimi AI Hub</title>
+<meta name="description" content="Privacy policy for Karimi AI Hub: what information is collected and why.">
+<link rel="canonical" href="https://karimiaihub.me/privacy.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b3df5'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f5f3ef;
+  --surface:#ffffff;
+  --fg:#17161a;
+  --muted:#6b6874;
+  --border:#e4e0d8;
+  --accent:#4b3df5;
+  --accent-fg:#ffffff;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121115; --surface:#1b1a20; --fg:#f2f1f5; --muted:#9a97a3;
+    --border:#2c2a33; --accent:#8b7dff; --accent-fg:#121115; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121115; --surface:#1b1a20; --fg:#f2f1f5; --muted:#9a97a3;
+  --border:#2c2a33; --accent:#8b7dff; --accent-fg:#121115; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);
+  padding:0 max(16px, env(safe-area-inset-left,0px)) 3rem max(16px, env(safe-area-inset-right,0px));
+}
+html[dir="rtl"] body{font-family:'Vazirmatn','Inter',system-ui,sans-serif;}
+.wrap{max-width:560px;margin:0 auto;}
+header{padding-top:2.4rem;margin-bottom:1.6rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--fg);}
+.logo{
+  flex:none;width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),#d97757);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:1rem;
+}
+.brand-name{font-family:var(--font-display);font-weight:600;font-size:.92rem;}
+.icon-btn{
+  flex:none;width:36px;height:36px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;
+}
+h1{font-family:var(--font-display);font-size:1.7rem;margin:0 0 1.6rem;}
+h2{font-family:var(--font-display);font-size:1.05rem;margin:1.8rem 0 .6rem;}
+p,li{font-size:.92rem;line-height:1.65;color:var(--fg);}
+.muted{color:var(--muted);font-size:.84rem;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.3rem 1.4rem;margin-bottom:1rem;}
+a.back{display:inline-block;margin-top:2rem;color:var(--accent);text-decoration:none;font-size:.9rem;font-weight:600;}
+ul{padding-inline-start:1.2rem;margin:.4rem 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="/">
+      <div class="logo">K</div>
+      <span class="brand-name">Karimi AI Hub</span>
+    </a>
+    <button type="button" class="icon-btn" id="langBtn" title="Language" aria-label="Language">🌐</button>
+  </header>
+
+  <div id="content">
+    <h1 data-i18n="title">Privacy Policy</h1>
+    <p class="muted" data-i18n="updated">Last updated: December 2026</p>
+
+    <div class="card">
+      <p data-i18n="intro">Karimi AI Hub is a simple, free directory of AI tools. This page explains, in plain language, what little information the site collects and why.</p>
+    </div>
+
+    <h2 data-i18n="h2account">Account (optional)</h2>
+    <p data-i18n="account">You can browse and use every tool on this site without creating an account. An account is only needed if you want to send a suggestion. If you sign up, we store your email address and an encrypted password (we never see or store your password in readable form — it is handled by Google Firebase).</p>
+
+    <h2 data-i18n="h2suggest">Suggestions</h2>
+    <p data-i18n="suggest">If you send a suggestion through the site, the text you write and your email address are stored so the site owner can read it. Suggestions are private — only the site owner can see them, never other visitors.</p>
+
+    <h2 data-i18n="h2thirdparty">Other AI tools</h2>
+    <p data-i18n="thirdparty">This site only links to other AI tools (Claude, ChatGPT, Gemini, and others). Once you click a link and leave this site, you are using that company's own service under their own privacy policy — this site has no access to anything you do there.</p>
+
+    <h2 data-i18n="h2contact">Contact</h2>
+    <p data-i18n="contact">Questions about this policy or your data? Email <a href="mailto:shahimkarimi33@gmail.com">shahimkarimi33@gmail.com</a>.</p>
+
+    <a class="back" href="/" data-i18n="back">← Back to Karimi AI Hub</a>
+  </div>
+</div>
+
+<script>
+  const DICT = {
+    en: { title:"Privacy Policy", updated:"Last updated: December 2026",
+      intro:"Karimi AI Hub is a simple, free directory of AI tools. This page explains, in plain language, what little information the site collects and why.",
+      h2account:"Account (optional)",
+      account:"You can browse and use every tool on this site without creating an account. An account is only needed if you want to send a suggestion. If you sign up, we store your email address and an encrypted password (we never see or store your password in readable form — it is handled by Google Firebase).",
+      h2suggest:"Suggestions",
+      suggest:"If you send a suggestion through the site, the text you write and your email address are stored so the site owner can read it. Suggestions are private — only the site owner can see them, never other visitors.",
+      h2thirdparty:"Other AI tools",
+      thirdparty:"This site only links to other AI tools (Claude, ChatGPT, Gemini, and others). Once you click a link and leave this site, you are using that company's own service under their own privacy policy — this site has no access to anything you do there.",
+      h2contact:"Contact",
+      contact:'Questions about this policy or your data? Email <a href="mailto:shahimkarimi33@gmail.com">shahimkarimi33@gmail.com</a>.',
+      back:"← Back to Karimi AI Hub"
+    },
+    fa: { title:"حریم خصوصی", updated:"آخرین به‌روزرسانی: دسامبر ۲۰۲۶",
+      intro:"Karimi AI Hub یک فهرست ساده و رایگان از ابزارهای هوش مصنوعیه. این صفحه به زبان ساده توضیح می‌ده که سایت چه اطلاعات کمی رو جمع می‌کنه و چرا.",
+      h2account:"حساب کاربری (اختیاری)",
+      account:"می‌تونی بدون ساختن حساب، از همه‌ی ابزارهای سایت استفاده کنی. حساب فقط برای ارسال پیشنهاد لازمه. اگه ثبت‌نام کنی، ایمیلت و یک رمز عبور رمزنگاری‌شده ذخیره می‌شه (ما هیچ‌وقت رمز عبورت رو به شکل خوانا نمی‌بینیم یا ذخیره نمی‌کنیم — این کار توسط Google Firebase انجام می‌شه).",
+      h2suggest:"پیشنهادات",
+      suggest:"اگه از طریق سایت پیشنهادی بفرستی، متنی که می‌نویسی و ایمیلت ذخیره می‌شه تا صاحب سایت بتونه بخونش. پیشنهادات خصوصی هستن — فقط صاحب سایت می‌تونه ببینتشون، نه بازدیدکننده‌های دیگه.",
+      h2thirdparty:"سایر ابزارهای هوش مصنوعی",
+      thirdparty:"این سایت فقط به سایر ابزارهای هوش مصنوعی (Claude، ChatGPT، Gemini و غیره) لینک می‌ده. وقتی روی لینک بزنی و از این سایت بری، داری از سرویس خود اون شرکت تحت قوانین حریم خصوصی خودشون استفاده می‌کنی — این سایت هیچ دسترسی‌ای به کاری که اونجا می‌کنی نداره.",
+      h2contact:"تماس",
+      contact:'سوالی درباره‌ی این قوانین یا اطلاعاتت داری؟ ایمیل بزن: <a href="mailto:shahimkarimi33@gmail.com">shahimkarimi33@gmail.com</a>.',
+      back:"← بازگشت به Karimi AI Hub"
+    },
+    ps: { title:"د محرمیت تګلاره", updated:"وروستی تازه کول: دسمبر ۲۰۲۶",
+      intro:"Karimi AI Hub د AI وسیلو یوه ساده او وړیا لړلیک دی. دا پاڼه په ساده ژبه تشریح کوي چې سایټ کوم لږ معلومات راټولوي او ولې.",
+      h2account:"حساب (اختیاري)",
+      account:"تاسو کولی شئ پرته له حساب جوړولو د سایټ ټولې وسیلې وکاروئ. حساب یوازې د وړاندیز لیږلو لپاره اړین دی. که نوم لیکنه وکړئ، ستاسو بریښنالیک او یو کوډ شوی پټنوم زیرمه کیږي.",
+      h2suggest:"وړاندیزونه",
+      suggest:"که تاسو د سایټ له لارې وړاندیز ولیږئ، هغه متن چې یې لیکئ او ستاسو بریښنالیک زیرمه کیږي ترڅو د سایټ خاوند یې ولولي. وړاندیزونه شخصي دي.",
+      h2thirdparty:"نورې AI وسیلې",
+      thirdparty:"دا سایټ یوازې نورو AI وسیلو (Claude, ChatGPT, Gemini او نورو) ته لینک ورکوي. کله چې تاسو لینک کلیک کړئ، تاسو د هغه شرکت خپل خدمت د خپلو محرمیت قوانینو لاندې کاروئ.",
+      h2contact:"اړیکه",
+      contact:'د دې تګلارې یا ستاسو د معلوماتو په اړه پوښتنه لرئ؟ بریښنالیک: <a href="mailto:shahimkarimi33@gmail.com">shahimkarimi33@gmail.com</a>.',
+      back:"← بیرته Karimi AI Hub ته"
+    },
+    ar: { title:"سياسة الخصوصية", updated:"آخر تحديث: ديسمبر 2026",
+      intro:"كريمي AI هاب هو دليل بسيط ومجاني لأدوات الذكاء الاصطناعي. توضح هذه الصفحة بلغة بسيطة القليل من المعلومات التي يجمعها الموقع ولماذا.",
+      h2account:"الحساب (اختياري)",
+      account:"يمكنك تصفح واستخدام جميع أدوات الموقع دون إنشاء حساب. الحساب مطلوب فقط لإرسال اقتراح. إذا سجّلت، نخزّن بريدك الإلكتروني وكلمة مرور مشفّرة.",
+      h2suggest:"الاقتراحات",
+      suggest:"إذا أرسلت اقتراحاً عبر الموقع، يتم تخزين النص الذي تكتبه وبريدك الإلكتروني حتى يتمكن مالك الموقع من قراءته. الاقتراحات خاصة.",
+      h2thirdparty:"أدوات ذكاء اصطناعي أخرى",
+      thirdparty:"يحتوي هذا الموقع فقط على روابط لأدوات ذكاء اصطناعي أخرى. بمجرد النقر على رابط ومغادرة هذا الموقع، فأنت تستخدم خدمة تلك الشركة الخاصة بها.",
+      h2contact:"التواصل",
+      contact:'أسئلة حول هذه السياسة أو بياناتك؟ راسلنا: <a href="mailto:shahimkarimi33@gmail.com">shahimkarimi33@gmail.com</a>.',
+      back:"← العودة إلى Karimi AI Hub"
+    }
+  };
+  const DIRS = { en:"ltr", fa:"rtl", ps:"rtl", ar:"rtl" };
+
+  function apply(lang){
+    if(!DICT[lang]) lang = 'en';
+    const d = DICT[lang];
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', DIRS[lang]);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      const key = el.getAttribute('data-i18n');
+      if(d[key] !== undefined) el.innerHTML = d[key];
+    });
+    try{ localStorage.setItem('kaih-lang', lang); }catch(e){}
+  }
+
+  let lang = 'en';
+  try{
+    const saved = localStorage.getItem('kaih-lang');
+    if(saved && DICT[saved]) lang = saved;
+  }catch(e){}
+  apply(lang);
+
+  try{
+    const theme = localStorage.getItem('kaih-theme');
+    if(theme) document.documentElement.setAttribute('data-theme', theme);
+  }catch(e){}
+
+  const codes = ['en','fa','ps','ar'];
+  document.getElementById('langBtn').addEventListener('click', function(){
+    const idx = codes.indexOf(lang);
+    lang = codes[(idx+1) % codes.length];
+    apply(lang);
+  });
+</script>
+</body>
+</html>
