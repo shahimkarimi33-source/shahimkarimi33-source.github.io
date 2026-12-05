@@ -3,117 +3,313 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Karimi AI Hub — 21 AI Tools in One Place</title>
-<meta name="description" content="Karimi AI Hub is a free launcher for 21 AI tools — Claude, ChatGPT, Gemini, Grok, Kimi, DeepSeek, Qwen, Perplexity, Copilot and more — built by Shahim Jan Karimi, student at Badakhshan University.">
-<meta name="keywords" content="AI hub, Claude, ChatGPT, Gemini, Grok, Kimi, DeepSeek, Qwen, Perplexity, Copilot, Notion, AI tools, Shahim Jan Karimi, Badakhshan University">
+<title>Karimi AI Hub — One Place for Every AI Assistant</title>
+<meta name="description" content="Karimi AI Hub is a free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion — built by Shahim Jan Karimi, student at Badakhshan University.">
+<meta name="keywords" content="AI hub, Claude, ChatGPT, Gemini, Grok, Kimi, Notion, AI tools, Shahim Jan Karimi, Badakhshan University">
 <meta name="author" content="Shahim Jan Karimi">
-<link rel="canonical" href="https://shahimkarimi33-source.github.io/">
+<link rel="canonical" href="https://karimiaihub.me/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Karimi AI Hub — 21 AI Tools in One Place">
-<meta property="og:description" content="A free launcher for the AI tools and workspace I use every day. No forced login — open instantly.">
-<meta property="og:url" content="https://shahimkarimi33-source.github.io/">
-<meta property="og:image" content="https://shahimkarimi33-source.github.io/assets/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://shahimkarimi33-source.github.io/assets/og-image.jpg">
+<meta property="og:title" content="Karimi AI Hub — One Place for Every AI Assistant">
+<meta property="og:description" content="A free, one-tap launcher for Claude, ChatGPT, Gemini, Grok, Kimi and Notion.">
+<meta property="og:url" content="https://karimiaihub.me/">
+<meta property="og:image" content="https://karimiaihub.me/assets/IMG20260704131116.jpg">
+<meta name="twitter:card" content="summary">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234b3df5'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='700' fill='white' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"Karimi AI Hub","url":"https://shahimkarimi33-source.github.io/","author":{"@type":"Person","name":"Shahim Jan Karimi"},"description":"A free launcher page linking to 21 AI tools across chat, coding, media and workspace."}
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Karimi AI Hub",
+  "url": "https://karimiaihub.me/",
+  "author": {
+    "@type": "Person",
+    "name": "Shahim Jan Karimi"
+  },
+  "description": "A free, one-tap launcher page linking to Claude, ChatGPT, Gemini, Grok, Kimi and Notion."
+}
 </script>
 <style>
-:root{--bg:#f5f3ef;--surface:#ffffff;--fg:#17161a;--muted:#6b6874;--border:#e4e0d8;--accent:#4b3df5;--accent-fg:#fff;--font-display:'Space Grotesk',system-ui,sans-serif;--font-body:'Inter',system-ui,sans-serif;}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121115;--surface:#1b1a20;--fg:#f2f1f5;--muted:#9a97a3;--border:#2c2a33;--accent:#8b7dff;--accent-fg:#121115;color-scheme:dark;}}
-:root[data-theme="dark"]{--bg:#121115;--surface:#1b1a20;--fg:#f2f1f5;--muted:#9a97a3;--border:#2c2a33;--accent:#8b7dff;--accent-fg:#121115;color-scheme:dark;}
+:root{
+  --bg:#f5f3ef;
+  --surface:#ffffff;
+  --fg:#17161a;
+  --muted:#6b6874;
+  --border:#e4e0d8;
+  --accent:#4b3df5;
+  --accent-fg:#ffffff;
+  --font-display:'Space Grotesk',system-ui,sans-serif;
+  --font-body:'Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121115;
+    --surface:#1b1a20;
+    --fg:#f2f1f5;
+    --muted:#9a97a3;
+    --border:#2c2a33;
+    --accent:#8b7dff;
+    --accent-fg:#121115;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121115;
+  --surface:#1b1a20;
+  --fg:#f2f1f5;
+  --muted:#9a97a3;
+  --border:#2c2a33;
+  --accent:#8b7dff;
+  --accent-fg:#121115;
+  color-scheme:dark;
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);padding:0 max(16px,env(safe-area-inset-left,0px)) 3rem max(16px,env(safe-area-inset-right,0px));}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font-body);
+  padding:0 max(16px, env(safe-area-inset-left,0px)) 3rem max(16px, env(safe-area-inset-right,0px));
+}
 html[dir="rtl"] body{font-family:'Vazirmatn','Inter',system-ui,sans-serif;}
-.wrap{max-width:620px;margin:0 auto;}
-header{padding-top:2.2rem;margin-bottom:1.4rem;}
-.header-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:1.3rem;}
+.wrap{max-width:560px;margin:0 auto;}
+header{padding-top:2.4rem;margin-bottom:1.6rem;}
+.header-top{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:1.4rem;}
 .brand{display:flex;align-items:center;gap:.6rem;}
-.logo{flex:none;width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--accent),#d97757);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:1rem;}
+.logo{
+  flex:none;width:34px;height:34px;border-radius:9px;
+  background:linear-gradient(135deg,var(--accent),#d97757);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:1rem;
+}
 .brand-name{font-family:var(--font-display);font-weight:600;font-size:.92rem;}
 .header-actions{display:flex;gap:.4rem;position:relative;}
-.icon-btn{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--fg);display:flex;align-items:center;justify-content:center;font-size:1rem;cursor:pointer;transition:border-color .12s,transform .12s;}
+.icon-btn{
+  flex:none;width:36px;height:36px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  display:flex;align-items:center;justify-content:center;font-size:1rem;
+  cursor:pointer;transition:border-color .12s ease,transform .12s ease;
+}
+.icon-btn[hidden]{display:none;}
 .icon-btn:active{transform:scale(.92);}
 @media (hover:hover){.icon-btn:hover{border-color:var(--accent);}}
-.avatar-btn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;font-size:.95rem;cursor:pointer;}
-.dropdown{position:absolute;top:44px;inset-inline-end:0;z-index:40;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:.4rem;min-width:200px;box-shadow:0 10px 30px -10px rgba(0,0,0,.3);display:flex;flex-direction:column;gap:.1rem;}
-.dropdown[hidden]{display:none;}
-.dd-item{display:flex;align-items:center;justify-content:space-between;gap:.5rem;border:none;background:none;color:var(--fg);text-align:start;padding:.5rem .6rem;border-radius:8px;font-family:var(--font-body);font-size:.86rem;cursor:pointer;}
-.dd-item.active{background:var(--bg);font-weight:600;}
-.dd-email{font-size:.78rem;color:var(--muted);padding:.3rem .6rem;border-bottom:1px solid var(--border);margin-bottom:.2rem;word-break:break-all;}
-@media (hover:hover){.dd-item:hover{background:var(--bg);}}
-.eyebrow{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 .5rem;}
-h1{font-family:var(--font-display);font-size:2rem;line-height:1.15;margin:0 0 .5rem;text-wrap:balance;}
-.sub{color:var(--muted);margin:0;font-size:1rem;max-width:46ch;}
-.stat-row{display:flex;gap:.6rem;margin-top:1rem;flex-wrap:wrap;}
-.stat-pill{display:flex;align-items:center;gap:.4rem;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:.35rem .8rem;font-size:.78rem;color:var(--muted);}
+.lang-menu{
+  position:absolute;top:44px;inset-inline-end:0;z-index:40;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:.4rem;min-width:160px;box-shadow:0 10px 30px -10px rgba(0,0,0,.3);
+  display:flex;flex-direction:column;gap:.1rem;
+}
+.lang-menu[hidden]{display:none;}
+.lang-option{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  border:none;background:none;color:var(--fg);text-align:start;
+  padding:.5rem .6rem;border-radius:8px;font-family:var(--font-body);font-size:.86rem;
+}
+.lang-option.active{background:var(--bg);font-weight:600;}
+@media (hover:hover){.lang-option:hover{background:var(--bg);}}
+.eyebrow{
+  font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--muted);margin:0 0 .5rem;
+}
+h1{font-family:var(--font-display);font-size:2.1rem;line-height:1.15;margin:0 0 .5rem;text-wrap:balance;}
+.sub{color:var(--muted);margin:0;font-size:1rem;max-width:42ch;}
+.stat-row{display:flex;gap:.6rem;margin-top:1.1rem;flex-wrap:wrap;}
+.stat-pill{
+  display:flex;align-items:center;gap:.4rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:999px;
+  padding:.35rem .8rem;font-size:.78rem;color:var(--muted);
+}
 .stat-pill b{color:var(--fg);font-family:var(--font-display);}
-h2{font-family:var(--font-display);font-size:1.15rem;margin:2.2rem 0 .4rem;}
-.cat-note{color:var(--muted);font-size:.82rem;margin:0 0 1rem;}
+h2{font-family:var(--font-display);font-size:1.1rem;margin:2.2rem 0 1rem;}
 .list{display:flex;flex-direction:column;gap:.6rem;}
-.tool{display:flex;align-items:center;gap:.9rem;padding:.85rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--fg);transition:border-color .12s,transform .12s,box-shadow .12s;opacity:0;transform:translateY(8px);animation:rise .4s ease forwards;}
+.tool{
+  display:flex;align-items:center;gap:.9rem;padding:.9rem 1rem;
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  text-decoration:none;color:var(--fg);transition:border-color .12s ease,transform .12s ease,box-shadow .12s ease;
+  opacity:0;transform:translateY(8px);animation:rise .4s ease forwards;
+}
 .tool:active{transform:scale(.98);}
 @media (hover:hover){.tool:hover{border-color:var(--accent);box-shadow:0 4px 18px -8px rgba(0,0,0,.25);}}
 @keyframes rise{to{opacity:1;transform:translateY(0);}}
-.mono{flex:none;width:44px;height:44px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:600;font-size:1rem;color:#fff;}
+.mono{
+  flex:none;width:44px;height:44px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:600;font-size:1rem;color:#fff;
+}
 .body{flex:1;min-width:0;}
 .name{font-family:var(--font-display);font-weight:600;font-size:1.02rem;margin:0 0 .1rem;}
 .desc{margin:0;font-size:.82rem;color:var(--muted);line-height:1.4;}
+.why{margin:.25rem 0 0;font-size:.78rem;color:var(--muted);line-height:1.4;}
 .arrow{flex:none;color:var(--muted);font-size:1.1rem;}
 html[dir="rtl"] .arrow{transform:scaleX(-1);}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.7rem;margin-top:1rem;}
-.why-card{padding:1rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
-.why-card .ic{font-size:1.4rem;}
-.why-card h3{font-family:var(--font-display);font-size:.95rem;margin:.4rem 0 .2rem;}
-.why-card p{margin:0;font-size:.8rem;color:var(--muted);line-height:1.45;}
 .updates{display:flex;flex-direction:column;gap:.7rem;}
-.update{padding:.9rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
+.update{
+  padding:.9rem 1rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;
+}
 .update time{font-size:.72rem;color:var(--muted);letter-spacing:.04em;}
 .update p{margin:.3rem 0 0;font-size:.88rem;line-height:1.5;}
-.suggest{margin-top:1rem;padding:1.2rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;}
-.suggest textarea{width:100%;min-height:90px;resize:vertical;font-family:var(--font-body);font-size:.92rem;padding:.7rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--fg);}
-.suggest .send-row{display:flex;gap:.6rem;align-items:center;margin-top:.7rem;flex-wrap:wrap;}
-.suggest button{padding:.6rem 1rem;border:none;border-radius:10px;background:var(--accent);color:var(--accent-fg);font-family:var(--font-body);font-weight:600;font-size:.88rem;cursor:pointer;}
-.suggest .alt{background:none;border:1px solid var(--border);color:var(--fg);}
-.suggest .hint{font-size:.76rem;color:var(--muted);}
-.about{margin-top:2.2rem;padding:1.4rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;display:flex;gap:1.1rem;align-items:flex-start;}
-.avatar{flex:none;width:68px;height:68px;border-radius:50%;object-fit:cover;border:1px solid var(--border);}
+.about{
+  margin-top:2.5rem;padding:1.4rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;
+  display:flex;gap:1.1rem;align-items:flex-start;
+}
+.avatar{
+  flex:none;width:68px;height:68px;border-radius:50%;
+  object-fit:cover;border:1px solid var(--border);
+}
 .about-text{min-width:0;}
 .about p{margin:0 0 .6rem;font-size:.92rem;line-height:1.6;color:var(--fg);}
 .about p:last-child{margin-bottom:0;}
-@media (max-width:360px){.about{flex-direction:column;align-items:center;text-align:center;}}
-.contact{margin-top:1rem;display:flex;flex-direction:column;gap:.5rem;}
-.contact a{display:flex;align-items:center;gap:.6rem;color:var(--fg);text-decoration:none;font-size:.9rem;padding:.6rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);transition:border-color .12s;}
+@media (max-width:360px){
+  .about{flex-direction:column;align-items:center;text-align:center;}
+}
+.contact{
+  margin-top:1rem;display:flex;flex-direction:column;gap:.5rem;
+}
+.contact a{
+  display:flex;align-items:center;gap:.6rem;
+  color:var(--fg);text-decoration:none;font-size:.9rem;
+  padding:.6rem .8rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);transition:border-color .12s ease;
+}
 .contact a:hover{border-color:var(--accent);}
-.contact .tag{flex:none;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700;}
-.share-btn{margin-top:1.4rem;width:100%;padding:.8rem;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--fg);font-family:var(--font-body);font-weight:600;font-size:.9rem;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:border-color .12s,transform .12s;cursor:pointer;}
+.contact .tag{
+  flex:none;width:28px;height:28px;border-radius:50%;
+  background:var(--accent);color:var(--accent-fg);
+  display:flex;align-items:center;justify-content:center;
+  font-size:.75rem;font-weight:700;
+}
+.share-btn{
+  margin-top:1.4rem;width:100%;padding:.8rem;border:1px solid var(--border);
+  border-radius:12px;background:var(--surface);color:var(--fg);
+  font-family:var(--font-body);font-weight:600;font-size:.9rem;
+  display:flex;align-items:center;justify-content:center;gap:.5rem;
+  transition:border-color .12s ease,transform .12s ease;
+}
 .share-btn:active{transform:scale(.98);}
 @media (hover:hover){.share-btn:hover{border-color:var(--accent);}}
+.suggest-box{
+  margin-top:1rem;padding:1.1rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:14px;
+}
+.suggest-box textarea{
+  width:100%;min-height:90px;resize:vertical;
+  font-family:var(--font-body);font-size:.92rem;
+  padding:.7rem .8rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--fg);margin-bottom:.7rem;
+}
+.suggest-btn{
+  width:100%;padding:.7rem;border:none;border-radius:10px;
+  background:var(--accent);color:var(--accent-fg);
+  font-family:var(--font-body);font-weight:600;font-size:.9rem;
+  transition:opacity .12s ease,transform .12s ease;
+}
+.suggest-btn:active{transform:scale(.98);}
+.suggest-status{font-size:.82rem;margin:.6rem 0 0;min-height:1.1em;color:var(--muted);}
+.suggest-status.success{color:#1f9d55;}
+.suggest-status.error{color:#d6485f;}
 footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
-#authModal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:1rem;}
-#authModal[hidden]{display:none;}
-.auth-card{width:100%;max-width:380px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.6rem 1.5rem;position:relative;}
-.auth-close{position:absolute;top:.7rem;inset-inline-end:.7rem;width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg);color:var(--fg);cursor:pointer;font-size:.9rem;}
-.auth-logo{display:flex;justify-content:center;margin-bottom:.8rem;}
-.auth-title{font-family:var(--font-display);font-size:1.3rem;margin:0 0 .3rem;text-align:center;}
-.auth-sub{color:var(--muted);font-size:.86rem;margin:0 0 1.2rem;text-align:center;}
-.auth-tabs{display:flex;gap:.4rem;margin-bottom:1.1rem;background:var(--bg);border-radius:10px;padding:4px;}
-.auth-tab{flex:1;border:none;background:none;padding:.5rem;border-radius:8px;font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--muted);cursor:pointer;}
+#authGate{
+  position:fixed;inset:0;z-index:50;
+  background:var(--bg);
+  display:flex;align-items:center;justify-content:center;
+  padding:0 max(16px, env(safe-area-inset-left,0px)) 2rem max(16px, env(safe-area-inset-right,0px));
+}
+#authGate[hidden]{display:none;}
+.auth-card{
+  width:100%;max-width:380px;
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:1.8rem 1.5rem;
+}
+.auth-top-row{display:flex;justify-content:space-between;margin-bottom:.6rem;}
+.auth-logo{display:flex;justify-content:center;margin-bottom:1rem;}
+.auth-title{font-family:var(--font-display);font-size:1.4rem;margin:0 0 .3rem;text-align:center;}
+.auth-sub{color:var(--muted);font-size:.88rem;margin:0 0 1.3rem;text-align:center;}
+.auth-tabs{display:flex;gap:.4rem;margin-bottom:1.2rem;background:var(--bg);border-radius:10px;padding:4px;}
+.auth-tab{
+  flex:1;border:none;background:none;padding:.5rem;border-radius:8px;
+  font-family:var(--font-body);font-size:.85rem;font-weight:600;color:var(--muted);
+}
 .auth-tab.active{background:var(--surface);color:var(--fg);}
 .auth-field{display:flex;flex-direction:column;gap:.3rem;margin-bottom:.9rem;}
 .auth-field label{font-size:.78rem;color:var(--muted);}
-.auth-field input{font-family:var(--font-body);font-size:.95rem;padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--fg);}
-.auth-submit{width:100%;padding:.75rem;border:none;border-radius:10px;background:var(--accent);color:var(--accent-fg);font-family:var(--font-body);font-weight:600;font-size:.95rem;margin-top:.3rem;transition:opacity .12s,transform .12s;cursor:pointer;}
+.auth-field input{
+  font-family:var(--font-body);font-size:.95rem;
+  padding:.65rem .8rem;border:1px solid var(--border);border-radius:10px;
+  background:var(--bg);color:var(--fg);
+}
+.auth-submit{
+  width:100%;padding:.75rem;border:none;border-radius:10px;
+  background:var(--accent);color:var(--accent-fg);
+  font-family:var(--font-body);font-weight:600;font-size:.95rem;
+  margin-top:.3rem;transition:opacity .12s ease,transform .12s ease;
+}
 .auth-submit:active{opacity:.85;transform:scale(.98);}
 .auth-error{color:#d6485f;font-size:.82rem;margin:.6rem 0 0;min-height:1.1em;}
 .auth-error.success{color:#1f9d55;}
-.forgot-link{display:inline-block;background:none;border:none;color:var(--accent);font-family:var(--font-body);font-size:.8rem;margin-top:-.4rem;margin-bottom:.9rem;padding:0;cursor:pointer;text-decoration:underline;}
-.toast{position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:.6rem 1.1rem;border-radius:999px;font-size:.82rem;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:60;}
+.forgot-link{
+  display:inline-block;background:none;border:none;color:var(--accent);
+  font-family:var(--font-body);font-size:.8rem;margin-top:-.4rem;margin-bottom:.9rem;
+  padding:0;cursor:pointer;text-decoration:underline;
+}
+.auth-lang-row{display:flex;justify-content:center;margin-bottom:1rem;}
+#authLoading{
+  display:flex;align-items:center;justify-content:center;min-height:100vh;
+  color:var(--muted);font-size:.9rem;flex-direction:column;gap:.8rem;
+}
+#authLoading[hidden]{display:none;}
+.signout-row{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:2.2rem;padding:.8rem 1rem;background:var(--surface);
+  border:1px solid var(--border);border-radius:12px;font-size:.85rem;
+}
+.signout-row[hidden]{display:none;}
+.signout-row span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.signout-btn{
+  flex:none;border:1px solid var(--border);background:none;color:var(--fg);
+  padding:.4rem .8rem;border-radius:8px;font-size:.8rem;font-family:var(--font-body);
+}
+.retry-btn{
+  border:1px solid var(--border);background:var(--surface);color:var(--fg);
+  padding:.5rem 1rem;border-radius:8px;font-size:.85rem;font-family:var(--font-body);
+}
+.toast{
+  position:fixed;left:50%;bottom:1.4rem;transform:translateX(-50%) translateY(20px);
+  background:var(--fg);color:var(--bg);padding:.6rem 1.1rem;border-radius:999px;
+  font-size:.82rem;opacity:0;transition:opacity .2s ease,transform .2s ease;pointer-events:none;z-index:60;
+}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 </style>
 </head>
 <body>
+
+<div id="authGate" hidden>
+  <div class="auth-card">
+    <div class="auth-top-row">
+      <button type="button" class="icon-btn" id="authLangBtn" title="Language" aria-label="Language">🌐</button>
+      <button type="button" class="icon-btn" id="authCloseBtn" title="Close" aria-label="Close">✕</button>
+    </div>
+    <div class="auth-logo"><div class="logo">K</div></div>
+    <div class="auth-tabs">
+      <button type="button" class="auth-tab active" id="tabLogin" data-i18n="tabLogin">Log in</button>
+      <button type="button" class="auth-tab" id="tabSignup" data-i18n="tabSignup">Sign up</button>
+    </div>
+    <p class="auth-title" id="authTitle" data-i18n="authWelcomeTitle">Welcome back</p>
+    <p class="auth-sub" id="authSub" data-i18n="authWelcomeSub">Log in to open Karimi AI Hub.</p>
+    <form id="authForm">
+      <div class="auth-field">
+        <label for="authEmail" data-i18n="emailLabel">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" required>
+      </div>
+      <div class="auth-field">
+        <label for="authPassword" data-i18n="passwordLabel">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+      </div>
+      <button type="button" class="forgot-link" id="forgotBtn" data-i18n="forgotLink">Forgot password?</button>
+      <button type="submit" class="auth-submit" id="authSubmit" data-i18n="loginBtn">Log in</button>
+      <p class="auth-error" id="authError"></p>
+    </form>
+  </div>
+</div>
 
 <div class="wrap" id="app">
   <header>
@@ -123,90 +319,101 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
         <span class="brand-name">Karimi AI Hub</span>
       </div>
       <div class="header-actions">
-        <button type="button" class="icon-btn" id="themeBtn" title="Theme" aria-label="Theme">◐</button>
+        <button type="button" class="icon-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">◐</button>
         <button type="button" class="icon-btn" id="langBtn" title="Language" aria-label="Language">🌐</button>
         <button type="button" class="icon-btn" id="shareIconBtn" title="Share" aria-label="Share">↗</button>
-        <button type="button" class="avatar-btn" id="profileBtn" title="Account" aria-label="Account">👤</button>
-        <div class="dropdown" id="langMenu" hidden></div>
-        <div class="dropdown" id="profileMenu" hidden>
-          <div class="dd-email" id="profileEmail"></div>
-          <button type="button" class="dd-item" id="signOutBtn" data-i18n="logoutBtn">Log out</button>
-        </div>
+        <button type="button" class="icon-btn" id="accountBtn" title="Account" aria-label="Account">👤</button>
+        <div class="lang-menu" id="langMenu" hidden></div>
       </div>
     </div>
     <p class="eyebrow" data-i18n="eyebrow">Karimi AI Hub</p>
     <h1 data-i18n="h1">Every AI assistant, one tap away</h1>
-    <p class="sub" data-i18n="sub">A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer. No sign-up needed to browse.</p>
+    <p class="sub" data-i18n="sub">A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer.</p>
     <div class="stat-row">
       <span class="stat-pill">👁 <b id="visitCount">—</b> <span data-i18n="visitsLabel">visits</span></span>
-      <span class="stat-pill">🛠 <b id="toolCount">21</b> <span data-i18n="toolsLabel">AI tools</span></span>
+      <span class="stat-pill">🛠 <b>6</b> <span data-i18n="toolsLabel">AI tools</span></span>
     </div>
   </header>
 
-  <h2 data-i18n="whyTitle">Why this site?</h2>
-  <div class="why-grid">
-    <div class="why-card"><div class="ic">🆓</div><h3 data-i18n="why1T">Free &amp; no ads</h3><p data-i18n="why1P">No paywall, no pop-ups, no tracking beyond a simple visit count.</p></div>
-    <div class="why-card"><div class="ic">⚡</div><h3 data-i18n="why2T">One tap to any AI</h3><p data-i18n="why2P">All major assistants in one organized list — open instantly on any device.</p></div>
-    <div class="why-card"><div class="ic">🌍</div><h3 data-i18n="why3T">Multilingual &amp; dark mode</h3><p data-i18n="why3P">Dari, Pashto, Arabic and English, with a theme that follows your device.</p></div>
-  </div>
-
-  <h2 data-i18n="sectionChat">💬 Chat assistants</h2>
-  <p class="cat-note" data-i18n="noteChat">General-purpose AI chat and search.</p>
+  <h2 data-i18n="sectionLaunch">Launch</h2>
   <div class="list">
-    <a class="tool" style="animation-delay:.02s" href="https://claude.ai" target="_blank" rel="noopener"><div class="mono" style="background:#d97757">C</div><div class="body"><p class="name">Claude</p><p class="desc" data-i18n="descClaude">Anthropic · writing, research, code</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.05s" href="https://chatgpt.com" target="_blank" rel="noopener"><div class="mono" style="background:#10a37f">G</div><div class="body"><p class="name">ChatGPT</p><p class="desc" data-i18n="descChatGPT">OpenAI · general assistant</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.08s" href="https://gemini.google.com" target="_blank" rel="noopener"><div class="mono" style="background:#4b73f0">G</div><div class="body"><p class="name">Gemini</p><p class="desc" data-i18n="descGemini">Google · search-linked assistant</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.11s" href="https://grok.com" target="_blank" rel="noopener"><div class="mono" style="background:#1a1a1a">X</div><div class="body"><p class="name">Grok</p><p class="desc" data-i18n="descGrok">xAI · real-time, X-integrated</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.14s" href="https://kimi.com" target="_blank" rel="noopener"><div class="mono" style="background:#2b2e8c">K</div><div class="body"><p class="name">Kimi</p><p class="desc" data-i18n="descKimi">Moonshot AI · long-context chat</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.17s" href="https://chat.deepseek.com" target="_blank" rel="noopener"><div class="mono" style="background:#4d6bfe">D</div><div class="body"><p class="name">DeepSeek</p><p class="desc">DeepSeek · reasoning &amp; coding</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.20s" href="https://chat.qwen.ai" target="_blank" rel="noopener"><div class="mono" style="background:#653aff">Q</div><div class="body"><p class="name">Qwen</p><p class="desc">Alibaba · multilingual assistant</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.23s" href="https://www.perplexity.ai" target="_blank" rel="noopener"><div class="mono" style="background:#20808d">P</div><div class="body"><p class="name">Perplexity</p><p class="desc">AI search with live citations</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.26s" href="https://copilot.microsoft.com" target="_blank" rel="noopener"><div class="mono" style="background:#00897b">M</div><div class="body"><p class="name">Copilot</p><p class="desc">Microsoft · GPT-powered assistant</p></div><span class="arrow">↗</span></a>
-  </div>
-
-  <h2 data-i18n="sectionCode">⌨️ Coding &amp; build</h2>
-  <p class="cat-note" data-i18n="noteCode">Write, generate and ship code faster.</p>
-  <div class="list">
-    <a class="tool" style="animation-delay:.02s" href="https://github.com/features/copilot" target="_blank" rel="noopener"><div class="mono" style="background:#24292e">G</div><div class="body"><p class="name">GitHub Copilot</p><p class="desc">AI pair-programmer in your editor</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.05s" href="https://www.cursor.com" target="_blank" rel="noopener"><div class="mono" style="background:#7c3aed">C</div><div class="body"><p class="name">Cursor</p><p class="desc">AI-first code editor</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.08s" href="https://v0.dev" target="_blank" rel="noopener"><div class="mono" style="background:#17161a">0</div><div class="body"><p class="name">v0</p><p class="desc">Vercel · generate UI from a prompt</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.11s" href="https://replit.com" target="_blank" rel="noopener"><div class="mono" style="background:#f26207">R</div><div class="body"><p class="name">Replit</p><p class="desc">Code &amp; deploy in the browser</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.14s" href="https://aistudio.google.com" target="_blank" rel="noopener"><div class="mono" style="background:#1a73e8">S</div><div class="body"><p class="name">Google AI Studio</p><p class="desc">Free access to Gemini models &amp; API</p></div><span class="arrow">↗</span></a>
-  </div>
-
-  <h2 data-i18n="sectionMedia">🎨 Image, video &amp; voice</h2>
-  <p class="cat-note" data-i18n="noteMedia">Create visuals, video and audio with AI.</p>
-  <div class="list">
-    <a class="tool" style="animation-delay:.02s" href="https://app.leonardo.ai" target="_blank" rel="noopener"><div class="mono" style="background:#e0447c">L</div><div class="body"><p class="name">Leonardo AI</p><p class="desc">AI image generation</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.05s" href="https://ideogram.ai" target="_blank" rel="noopener"><div class="mono" style="background:#ff6b35">I</div><div class="body"><p class="name">Ideogram</p><p class="desc">Images with accurate text</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.08s" href="https://runwayml.com" target="_blank" rel="noopener"><div class="mono" style="background:#00d1b2">R</div><div class="body"><p class="name">Runway</p><p class="desc">AI video generation &amp; editing</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.11s" href="https://elevenlabs.io" target="_blank" rel="noopener"><div class="mono" style="background:#17161a">E</div><div class="body"><p class="name">ElevenLabs</p><p class="desc">Realistic AI voice &amp; TTS</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.14s" href="https://www.canva.com" target="_blank" rel="noopener"><div class="mono" style="background:#00c4cc">C</div><div class="body"><p class="name">Canva</p><p class="desc">Design with built-in AI tools</p></div><span class="arrow">↗</span></a>
-  </div>
-
-  <h2 data-i18n="sectionWorkspace">🗂 Workspace &amp; notes</h2>
-  <p class="cat-note" data-i18n="noteWorkspace">Organize notes, plans and projects.</p>
-  <div class="list">
-    <a class="tool" style="animation-delay:.02s" href="https://www.notion.so" target="_blank" rel="noopener"><div class="mono" style="background:#17161a">N</div><div class="body"><p class="name">Notion</p><p class="desc" data-i18n="descNotion">Docs, notes &amp; AI workspace</p></div><span class="arrow">↗</span></a>
-    <a class="tool" style="animation-delay:.05s" href="https://www.taskade.com" target="_blank" rel="noopener"><div class="mono" style="background:#d946ef">T</div><div class="body"><p class="name">Taskade</p><p class="desc">AI outlines, tasks &amp; mind-maps</p></div><span class="arrow">↗</span></a>
+    <a class="tool" style="animation-delay:.02s" href="https://claude.ai" target="_blank" rel="noopener">
+      <div class="mono" style="background:#d97757">C</div>
+      <div class="body">
+        <p class="name">Claude</p>
+        <p class="desc" data-i18n="descClaude">Anthropic · writing, research, code</p>
+        <p class="why" data-i18n="whyClaude">Best for careful writing, long documents and thinking things through.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.07s" href="https://chat.openai.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#10a37f">G</div>
+      <div class="body">
+        <p class="name">ChatGPT</p>
+        <p class="desc" data-i18n="descChatGPT">OpenAI · general assistant</p>
+        <p class="why" data-i18n="whyChatGPT">A solid all-rounder for everyday questions and quick tasks.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.12s" href="https://gemini.google.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#4b73f0">G</div>
+      <div class="body">
+        <p class="name">Gemini</p>
+        <p class="desc" data-i18n="descGemini">Google · search-linked assistant</p>
+        <p class="why" data-i18n="whyGemini">Handy when you want answers connected to live Google search.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.17s" href="https://grok.com" target="_blank" rel="noopener">
+      <div class="mono" style="background:#1a1a1a">X</div>
+      <div class="body">
+        <p class="name">Grok</p>
+        <p class="desc" data-i18n="descGrok">xAI · real-time, X-integrated</p>
+        <p class="why" data-i18n="whyGrok">Good for current events and what's trending right now.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.22s" href="https://kimi.moonshot.cn" target="_blank" rel="noopener">
+      <div class="mono" style="background:#2b2e8c">K</div>
+      <div class="body">
+        <p class="name">Kimi</p>
+        <p class="desc" data-i18n="descKimi">Moonshot AI · long-context chat</p>
+        <p class="why" data-i18n="whyKimi">Useful for feeding in very long texts or documents at once.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
+    <a class="tool" style="animation-delay:.27s" href="https://notion.so" target="_blank" rel="noopener">
+      <div class="mono" style="background:#17161a">N</div>
+      <div class="body">
+        <p class="name">Notion</p>
+        <p class="desc" data-i18n="descNotion">Docs, notes &amp; AI workspace</p>
+        <p class="why" data-i18n="whyNotion">Where I keep notes, plans and documents organized.</p>
+      </div>
+      <span class="arrow">↗</span>
+    </a>
   </div>
 
   <h2 data-i18n="sectionUpdates">Updates</h2>
   <div class="updates">
-    <div class="update"><time>Dec 2026</time><p data-i18n="update1">Removed the forced login — the hub now opens instantly for everyone; sign-in is optional (via the 👤 button) and only needed to submit suggestions.</p></div>
-    <div class="update"><time>Dec 2026</time><p data-i18n="update2">Grew from 6 to 21 tools across 4 categories: chat, coding, image/video/voice, and workspace.</p></div>
-    <div class="update"><time>Dec 2026</time><p data-i18n="update3">Added a “Why this site?” section, a suggestion form, and a proper share image for WhatsApp/Telegram previews.</p></div>
+    <div class="update">
+      <time>Nov 2026</time>
+      <p data-i18n="update1">Launched Karimi AI Hub with one-tap access to Claude, ChatGPT, Gemini, Grok, Kimi and Notion.</p>
+    </div>
+    <div class="update">
+      <time>Nov 2026</time>
+      <p data-i18n="update2">Added account sign-up/login so the hub works like a real website, plus a short description for each tool.</p>
+    </div>
+    <div class="update">
+      <time>Nov 2026</time>
+      <p data-i18n="update3">Added dark mode, a share button, a visit counter and support for several languages.</p>
+    </div>
   </div>
 
-  <h2 data-i18n="sectionSuggest">💡 Suggestions &amp; feedback</h2>
-  <div class="suggest">
-    <p class="cat-note" data-i18n="suggestSub">Want a tool added, or have feedback? Send it here.</p>
-    <textarea id="suggestText" data-i18n-ph="suggestPh" placeholder="Your suggestion…"></textarea>
-    <div class="send-row">
-      <button type="button" id="suggestSend" data-i18n="suggestSend">Send</button>
-      <button type="button" class="alt" id="suggestEmail" data-i18n="suggestEmail">Or send by email</button>
-      <span class="hint" id="suggestHint"></span>
-    </div>
+  <h2 data-i18n="sectionSuggest">Suggestions</h2>
+  <div class="suggest-box">
+    <textarea id="suggestText" data-i18n-placeholder="suggestPlaceholder" placeholder="What should we add next?"></textarea>
+    <button type="button" class="suggest-btn" id="suggestBtn" data-i18n="suggestBtn">Send suggestion</button>
+    <p class="suggest-status" id="suggestStatus"></p>
   </div>
 
   <h2 data-i18n="sectionAbout">About</h2>
@@ -224,27 +431,13 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
   </div>
 
   <button type="button" class="share-btn" id="shareBtn">↗ <span data-i18n="shareBtnText">Share this page</span></button>
-  <footer data-i18n="footerText">Made by Shahim Jan Karimi</footer>
-</div>
 
-<div id="authModal" hidden>
-  <div class="auth-card">
-    <button type="button" class="auth-close" id="authClose" aria-label="Close">✕</button>
-    <div class="auth-logo"><div class="logo">K</div></div>
-    <div class="auth-tabs">
-      <button type="button" class="auth-tab active" id="tabLogin" data-i18n="tabLogin">Log in</button>
-      <button type="button" class="auth-tab" id="tabSignup" data-i18n="tabSignup">Sign up</button>
-    </div>
-    <p class="auth-title" id="authTitle" data-i18n="authWelcomeTitle">Welcome back</p>
-    <p class="auth-sub" id="authSub" data-i18n="authWelcomeSub">Log in to save your suggestions.</p>
-    <form id="authForm">
-      <div class="auth-field"><label for="authEmail" data-i18n="emailLabel">Email</label><input id="authEmail" type="email" autocomplete="email" required></div>
-      <div class="auth-field"><label for="authPassword" data-i18n="passwordLabel">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required></div>
-      <button type="button" class="forgot-link" id="forgotBtn" data-i18n="forgotLink">Forgot password?</button>
-      <button type="submit" class="auth-submit" id="authSubmit" data-i18n="loginBtn">Log in</button>
-      <p class="auth-error" id="authError"></p>
-    </form>
+  <div class="signout-row" id="signoutRow" hidden>
+    <span id="userEmail"></span>
+    <button type="button" class="signout-btn" id="signOutBtn" data-i18n="logoutBtn">Log out</button>
   </div>
+
+  <footer data-i18n="footerText">Made by Shahim Jan Karimi</footer>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -253,134 +446,451 @@ footer{margin-top:2.5rem;text-align:center;color:var(--muted);font-size:.78rem;}
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-auth-compat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/firebase@10.14.1/firebase-firestore-compat.js"></script>
 <script>
-/* ⚠️ شاهیم جان: ۶ خط زیر را از کنسول Firebase خودت کپی کن تا لاگین/ثبت‌نام فعال شود.
-   اگر خالی بماند، سایت کامل کار می‌کند فقط لاگین غیرفعال است و پیشنهاد از طریق ایمیل می‌رود. */
-const firebaseConfig = {
-  apiKey: "PASTE_YOUR_API_KEY",
-  authDomain: "karimi-ai-hub.firebaseapp.com",
-  projectId: "karimi-ai-hub",
-  storageBucket: "karimi-ai-hub.firebasestorage.app",
-  messagingSenderId: "1012444383377",
-  appId: "1:1012444383377:web:ba6f3036541cdd028e9730"
-};
-const AUTH_ENABLED = firebaseConfig.apiKey !== "PASTE_YOUR_API_KEY";
-let auth=null, db=null;
-if(AUTH_ENABLED){
-  try{ firebase.initializeApp(firebaseConfig); auth=firebase.auth(); db=firebase.firestore(); }
-  catch(e){ console.warn("Firebase init failed", e); }
-}
+  const firebaseConfig = {
+    apiKey: "AIzaSyB7uE8UNykxLtCRKUearYZyCoSz_VLrTW8",
+    authDomain: "karimi-ai-hub.firebaseapp.com",
+    projectId: "karimi-ai-hub",
+    storageBucket: "karimi-ai-hub.firebasestorage.app",
+    messagingSenderId: "1012444383377",
+    appId: "1:1012444383377:web:ba6f3036541cdd028e9730",
+    measurementId: "G-0649RRBMW2"
+  };
 
-const LANGS={en:{label:"English",dir:"ltr"},fa:{label:"دری / فارسی",dir:"rtl"},ps:{label:"پښتو",dir:"rtl"},ar:{label:"العربية",dir:"rtl"}};
-const I18N={
-en:{tabLogin:"Log in",tabSignup:"Sign up",authWelcomeTitle:"Welcome back",authWelcomeSub:"Log in to save your suggestions.",authCreateTitle:"Create your account",authCreateSub:"Sign up once to save your suggestions.",emailLabel:"Email",passwordLabel:"Password",loginBtn:"Log in",signupBtn:"Sign up",eyebrow:"Karimi AI Hub",h1:"Every AI assistant, one tap away",sub:"A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer. No sign-up needed to browse.",visitsLabel:"visits",toolsLabel:"AI tools",whyTitle:"Why this site?",why1T:"Free & no ads",why1P:"No paywall, no pop-ups, no tracking beyond a simple visit count.",why2T:"One tap to any AI",why2P:"All major assistants in one organized list — open instantly on any device.",why3T:"Multilingual & dark mode",why3P:"Dari, Pashto, Arabic and English, with a theme that follows your device.",sectionChat:"💬 Chat assistants",noteChat:"General-purpose AI chat and search.",sectionCode:"⌨️ Coding & build",noteCode:"Write, generate and ship code faster.",sectionMedia:"🎨 Image, video & voice",noteMedia:"Create visuals, video and audio with AI.",sectionWorkspace:"🗂 Workspace & notes",noteWorkspace:"Organize notes, plans and projects.",sectionUpdates:"Updates",update1:"Removed the forced login — the hub now opens instantly for everyone; sign-in is optional (via the 👤 button) and only needed to submit suggestions.",update2:"Grew from 6 to 21 tools across 4 categories: chat, coding, image/video/voice, and workspace.",update3:"Added a “Why this site?” section, a suggestion form, and a proper share image for WhatsApp/Telegram previews.",sectionSuggest:"💡 Suggestions & feedback",suggestSub:"Want a tool added, or have feedback? Send it here.",suggestPh:"Your suggestion…",suggestSend:"Send",suggestEmail:"Or send by email",suggestThanks:"Thanks! Your suggestion was saved.",suggestLoginFirst:"Log in to save on the site, or use “send by email”.",sectionAbout:"About",aboutRole:"student in the English Literature Department at Badakhshan University.",aboutP2:"I built this page to keep the AI tools I rely on in one place, and to share it with anyone who wants the same shortcut.",aboutP3:"Got feedback, a suggestion, or just want to say hi? Reach me directly:",emailContact:"Email — shahimkarimi33@gmail.com",callContact:"Call / WhatsApp — +93 764 167 947",shareBtnText:"Share this page",logoutBtn:"Log out",footerText:"Made by Shahim Jan Karimi",linkCopied:"Link copied!",authDisabled:"Sign-in is not set up yet — use “send by email” for suggestions.",descClaude:"Anthropic · writing, research, code",descChatGPT:"OpenAI · general assistant",descGemini:"Google · search-linked assistant",descGrok:"xAI · real-time, X-integrated",descKimi:"Moonshot AI · long-context chat",descNotion:"Docs, notes & AI workspace",forgotLink:"Forgot password?",needEmailFirst:"Type your email above first, then tap this again.",resetSent:"Password reset email sent — check your inbox.",errEmailInUse:"This email already has an account — try logging in instead.",errInvalidEmail:"That email address looks invalid.",errWeakPassword:"Password should be at least 6 characters.",errWrongCreds:"Incorrect email or password.",errUnauthorizedDomain:"This website address is not yet authorized — contact the site owner.",errGeneric:"Something went wrong. Please try again.",genericFail:"Something went wrong. Try the email button."},
-fa:{tabLogin:"ورود",tabSignup:"ثبت‌نام",authWelcomeTitle:"خوش آمدید",authWelcomeSub:"برای ذخیره‌ی پیشنهادها وارد شوید.",authCreateTitle:"ساخت حساب کاربری",authCreateSub:"یک‌بار ثبت‌نام کنید تا پیشنهادتان ذخیره شود.",emailLabel:"ایمیل",passwordLabel:"رمز عبور",loginBtn:"ورود",signupBtn:"ثبت‌نام",eyebrow:"کریمی AI هاب",h1:"همه‌ی دستیارهای هوش مصنوعی، در یک ضربه",sub:"یک راه‌انداز رایگان برای ابزارهای هوش مصنوعی و فضای کاری‌ای که هر روز استفاده می‌کنم — هرکدام را فوراً از گوشی یا کامپیوترت باز کن. برای مرور سایت ثبت‌نام لازم نیست.",visitsLabel:"بازدید",toolsLabel:"ابزار هوش مصنوعی",whyTitle:"چرا این سایت؟",why1T:"رایگان و بدون تبلیغ",why1P:"بدون پول، بدون پنجره‌ی مزاحم، بدون ردیابی جز یک شمارنده‌ی ساده.",why2T:"یک ضربه تا هر هوش مصنوعی",why2P:"همه‌ی دستیارهای اصلی در یک فهرست منظم — فوراً روی هر دستگاهی باز کن.",why3T:"چندزبانه و حالت شب",why3P:"دری، پشتو، عربی و انگلیسی، با تمی که از دستگاه شما پیروی می‌کند.",sectionChat:"💬 دستیارهای گفتگو",noteChat:"گفتگوی هوش مصنوعی و جستجو.",sectionCode:"⌨️ کدنویسی و ساخت",noteCode:"سریع‌تر کد بنویس، تولید کن و منتشر کن.",sectionMedia:"🎨 تصویر، ویدیو و صدا",noteMedia:"با هوش مصنوعی تصویر، ویدیو و صدا بساز.",sectionWorkspace:"🗂 فضای کار و یادداشت",noteWorkspace:"یادداشت‌ها، برنامه‌ها و پروژه‌هایت را منظم کن.",sectionUpdates:"تازه‌ها",update1:"لاگین اجباری حذف شد — سایت حالا برای همه فوراً باز می‌شود؛ ورود اختیاری است (با دکمه‌ی 👤) و فقط برای ثبت پیشنهاد لازم است.",update2:"از ۶ به ۲۱ ابزار در ۴ دسته رشد کرد: گفتگو، کدنویسی، تصویر/ویدیو/صدا و فضای کار.",update3:"بخش «چرا این سایت؟»، فرم پیشنهاد و تصویر اشتراک‌گذاری مناسب واتساپ/تلگرام اضافه شد.",sectionSuggest:"💡 پیشنهاد و بازخورد",suggestSub:"ابزاری برای اضافه شدن می‌خواهی یا بازخورد داری؟ اینجا بفرست.",suggestPh:"پیشنهاد شما…",suggestSend:"ارسال",suggestEmail:"یا ارسال با ایمیل",suggestThanks:"ممنون! پیشنهاد شما ذخیره شد.",suggestLoginFirst:"برای ذخیره در سایت وارد شوید، یا از «ارسال با ایمیل» استفاده کنید.",sectionAbout:"درباره",aboutRole:"دانشجوی رشته‌ی ادبیات انگلیسی در پوهنتون بدخشان.",aboutP2:"این صفحه را ساختم تا ابزارهای هوش مصنوعی مورد استفاده‌ام را یک‌جا نگه دارم و آن را با هرکس که همین میان‌بر را می‌خواهد به اشتراک بگذارم.",aboutP3:"نظر، پیشنهاد، یا فقط می‌خوای سلام بدی؟ مستقیم باهام در تماس باش:",emailContact:"ایمیل — shahimkarimi33@gmail.com",callContact:"تماس / واتساپ — ۹۳ ۷۶۴ ۱۶۷ ۹۴۷+",shareBtnText:"اشتراک این صفحه",logoutBtn:"خروج",footerText:"ساخته‌ی شاهیم جان کریمی",linkCopied:"لینک کپی شد!",authDisabled:"ورود هنوز تنظیم نشده — برای پیشنهاد از «ارسال با ایمیل» استفاده کن.",descClaude:"Anthropic · نوشتن، پژوهش، کدنویسی",descChatGPT:"OpenAI · دستیار همه‌کاره",descGemini:"Google · متصل به جستجو",descGrok:"xAI · لحظه‌ای، متصل به X",descKimi:"Moonshot AI · متن‌های طولانی",descNotion:"سند، یادداشت و فضای کاری",forgotLink:"رمز عبور را فراموش کرده‌اید؟",needEmailFirst:"اول ایمیل خود را بالا بنویسید، بعد دوباره بزنید.",resetSent:"ایمیل بازنشانی رمز فرستاده شد — صندوق خود را چک کنید.",errEmailInUse:"این ایمیل قبلاً حساب دارد — وارد شوید.",errInvalidEmail:"آدرس ایمیل معتبر به نظر نمی‌رسد.",errWeakPassword:"رمز باید حداقل ۶ حرف باشد.",errWrongCreds:"ایمیل یا رمز نادرست است.",errUnauthorizedDomain:"آدرس این سایت هنوز مجاز نیست — با سازنده تماس بگیرید.",errGeneric:"مشکلی پیش آمد. دوباره تلاش کنید.",genericFail:"مشکلی پیش آمد. دکمه‌ی ایمیل را امتحان کنید."},
-ps:{tabLogin:"ننوتل",tabSignup:"نوم ثبتول",authWelcomeTitle:"ښه راغلاست",authWelcomeSub:"د خپلو وړاندیزیو د خوندي کولو لپاره ننوئ.",authCreateTitle:"خپل حساب جوړ کړئ",authCreateSub:"یو ځل نوم ولیکئ ترڅو وړاندیز خوندي شي.",emailLabel:"ایمیل",passwordLabel:"پټ نوم",loginBtn:"ننوتل",signupBtn:"نوم ثبتول",eyebrow:"کریمی AI هاب",h1:"ټول AI مرستندویه، په یوه ټک",sub:"د AI وسیلو لپاره یوه وړیا پیله — هر یو یې سمدستي له تلیفون یا کمپیوټر پرانیستی. د لیدلو لپاره ثبتول اړین نه دي.",visitsLabel:"لیدونې",toolsLabel:"AI وسیلې",whyTitle:"ولې دا سایټ؟",why1T:"وړیا او بې اعلانو",why1P:"بې پیسې، بې ګډوډو کړکۍ، بې تعقیبولې.",why2T:"یوه ټک تر هر AI",why2P:"ټول اصلي مرستندویه په یوه منظمه لیست کې.",why3T:"څو ژبو او شپه حالت",why3P:"دری، پښتو، عربي او انګلیسي.",sectionChat:"💬 د خبرو مرستندویه",noteChat:"عمومي AI خبرې او لټون.",sectionCode:"⌨️ کوډ لیکل",noteCode:"ژر کوډ ولیکئ.",sectionMedia:"🎨 انځور، ویډیو، غږ",noteMedia:"د AI سره انځور جوړ کړئ.",sectionWorkspace:"🗂 کار او یادښتونه",noteWorkspace:"یادښتونه منظم کړئ.",sectionUpdates:"تازه خبرې",update1:"اجباري ننوتل لرې شول — سایټ سمدستی خلاصیږي؛ ننوتل اختیاري دي.",update2:"له ۶ څخه ۲۱ وسیلو ته په ۴ ډلو کې ورسېدل.",update3:"د «ولې دا سایټ؟» برخه او د شریکولو انځور اضافه شو.",sectionSuggest:"💡 وړاندیز او بېرته خبرې",suggestSub:"یوه وسیله غواړئ؟ دلته یې واستوئ.",suggestPh:"ستاسو وړاندیز…",suggestSend:"استول",suggestEmail:"یا په ایمیل واستوئ",suggestThanks:"مننه! وړاندیز خوندي شو.",suggestLoginFirst:"د خوندي کولو لپاره ننوئ، یا «په ایمیل» وکاروئ.",sectionAbout:"په اړه",aboutRole:"د بدخش پوهنتون د انګلیسي ادبیاتو زده کوونکی.",aboutP2:"دا پاڼه مې جوړه کړه ترڅو AI وسیلې می یو ځای وساتم.",aboutP3:"نظر، وړاندیز، یا یوازې سلام؟ مستقیم زما سره اړیکه ونیاست:",emailContact:"ایمیل — shahimkarimi33@gmail.com",callContact:"زنګ / واټساپ — +93 764 167 947",shareBtnText:"دا پاڼه شریکه کړئ",logoutBtn:"وتل",footerText:"د شاهیم جان کریمي جوړ شوی",linkCopied:"لینک کاپي شو!",authDisabled:"ننوتل لا تنظیم نه دي — «په ایمیل» وکاروئ.",descClaude:"Anthropic · لیکل، څېړنه، کوډ",descChatGPT:"OpenAI · عمومي مرستندویه",descGemini:"Google · د لټون سره",descGrok:"xAI · ژر، له X سره",descKimi:"Moonshot AI · اوږد متن",descNotion:"سند، یادښتونه",forgotLink:"پټوم مو هېر دی؟",needEmailFirst:"لومړی ایمیل ولیکئ.",resetSent:"د پټوم بیا تنظیم ایمیل واستول شو.",errEmailInUse:"دا ایمیل حساب لري — ننوئ.",errInvalidEmail:"ایمیل سم نه ښکاري.",errWeakPassword:"پټوم باید لږ تر لږه ۶ توري وي.",errWrongCreds:"ایمیل یا پټوم ناسم دی.",errUnauthorizedDomain:"دا سایټ لا مجاز نه دی.",errGeneric:"یوه ستونزه شوه. بیا هڅه وکړئ.",genericFail:"یوه ستونزه شوه. ایمیل تڼۍ وکاروئ."},
-ar:{tabLogin:"تسجيل الدخول",tabSignup:"إنشاء حساب",authWelcomeTitle:"مرحبًا بعودتك",authWelcomeSub:"سجّل الدخول لحفظ اقتراحاتك.",authCreateTitle:"أنشئ حسابك",authCreateSub:"سجّل مرة واحدة لحفظ اقتراحك.",emailLabel:"البريد الإلكتروني",passwordLabel:"كلمة المرور",loginBtn:"دخول",signupBtn:"تسجيل",eyebrow:"Karimi AI Hub",h1:"كل مساعدات الذكاء الاصطناعي بلمسة واحدة",sub:"مشغّل مجاني لأدوات الذكاء الاصطناعي التي أستخدمها يوميًا — افتح أيًّا منها فورًا من هاتفك أو حاسوبك. لا حاجة للتسجيل للتصفح.",visitsLabel:"زيارة",toolsLabel:"أدوات ذكاء اصطناعي",whyTitle:"لماذا هذا الموقع؟",why1T:"مجاني وبدون إعلانات",why1P:"بلا رسوم، بلا نوافذ مزعجة، بلا تتبّع.",why2T:"لمسة واحدة لكل أداة",why2P:"كل المساعدات الرئيسية في قائمة منظّمة.",why3T:"متعدد اللغات ووضع ليلي",why3P:"داري وبشتو وعربية وإنجليزية.",sectionChat:"💬 مساعدات الدردشة",noteChat:"دردشة وبحث بالذكاء الاصطناعي.",sectionCode:"⌨️ البرمجة والبناء",noteCode:"اكتب الكود أسرع.",sectionMedia:"🎨 صور وفيديو وصوت",noteMedia:"أنشئ صورًا وفيديو وصوتًا.",sectionWorkspace:"🗂 مساحة العمل والملاحظات",noteWorkspace:"نظّم ملاحظاتك ومشاريعك.",sectionUpdates:"آخر المستجدات",update1:"أُزيل تسجيل الدخول الإجباري — الموقع يُفتح فورًا للجميع؛ الدخول اختياري.",update2:"توسّع من 6 إلى 21 أداة في 4 فئات.",update3:"أُضيف قسم «لماذا هذا الموقع؟» وصورة مشاركة مناسبة.",sectionSuggest:"💡 الاقتراحات والملاحظات",suggestSub:"تريد إضافة أداة؟ أرسلها هنا.",suggestPh:"اقتراحك…",suggestSend:"إرسال",suggestEmail:"أو أرسل بالبريد",suggestThanks:"شكرًا! تم حفظ اقتراحك.",suggestLoginFirst:"سجّل الدخول للحفظ، أو استخدم «أرسل بالبريد».",sectionAbout:"حول",aboutRole:"طالب في قسم الأدب الإنجليزي بجامعة بدخشان.",aboutP2:"بنيت هذه الصفحة لإبقاء أدوات الذكاء الاصطناعي في مكان واحد.",aboutP3:"ملاحظة أو اقتراح؟ تواصل معي مباشرة:",emailContact:"البريد — shahimkarimi33@gmail.com",callContact:"اتصال / واتساب — +93 764 167 947",shareBtnText:"مشاركة هذه الصفحة",logoutBtn:"خروج",footerText:"صنعه شاهيم جان كريمي",linkCopied:"تم نسخ الرابط!",authDisabled:"تسجيل الدخول غير مُفعّل بعد — استخدم «أرسل بالبريد».",descClaude:"Anthropic · كتابة وبحث وكود",descChatGPT:"OpenAI · مساعد عام",descGemini:"Google · مرتبط بالبحث",descGrok:"xAI · لحظي مع X",descKimi:"Moonshot AI · نصوص طويلة",descNotion:"مستندات وملاحظات",forgotLink:"نسيت كلمة المرور؟",needEmailFirst:"اكتب بريدك أولًا.",resetSent:"تم إرسال بريد إعادة التعيين.",errEmailInUse:"هذا البريد له حساب — سجّل الدخول.",errInvalidEmail:"البريد غير صالح.",errWeakPassword:"كلمة المرور يجب أن تكون 6 أحرف على الأقل.",errWrongCreds:"بريد أو كلمة مرور خاطئة.",errUnauthorizedDomain:"عنوان الموقع غير مصرّح بعد.",errGeneric:"حدث خطأ. حاول مجددًا.",genericFail:"حدث خطأ. جرّب زر البريد."}
-};
+  // ---------- i18n ----------
+  const LANGS = {
+    en: { label:"English", dir:"ltr" },
+    fa: { label:"دری / فارسی", dir:"rtl" },
+    ps: { label:"پښتو", dir:"rtl" },
+    ar: { label:"العربية", dir:"rtl" }
+  };
 
-let lang=localStorage.getItem('kai_lang')||'en'; if(!LANGS[lang])lang='en';
-const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.en[k]||k;
-function applyLang(){
-  document.documentElement.lang=lang; document.documentElement.dir=LANGS[lang].dir;
-  document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.getAttribute('data-i18n')));
-  document.querySelectorAll('[data-i18n-ph]').forEach(el=>el.placeholder=t(el.getAttribute('data-i18n-ph')));
-  document.getElementById('toolCount').textContent=document.querySelectorAll('.tool').length;
-  buildLangMenu();
-}
-function buildLangMenu(){
-  const m=document.getElementById('langMenu'); m.innerHTML='';
-  Object.keys(LANGS).forEach(code=>{
-    const b=document.createElement('button'); b.className='dd-item'+(code===lang?' active':''); b.textContent=LANGS[code].label;
-    b.onclick=()=>{lang=code;localStorage.setItem('kai_lang',code);applyLang();closeMenus();}; m.appendChild(b);
+  const I18N = {
+    en: {
+      tabLogin:"Log in", tabSignup:"Sign up",
+      authWelcomeTitle:"Welcome back", authWelcomeSub:"Log in to open Karimi AI Hub.",
+      authCreateTitle:"Create your account", authCreateSub:"Sign up once to unlock Karimi AI Hub.",
+      emailLabel:"Email", passwordLabel:"Password",
+      loginBtn:"Log in", signupBtn:"Sign up",
+      loadingText:"Loading…", retryBtn:"Retry",
+      eyebrow:"Karimi AI Hub", h1:"Every AI assistant, one tap away",
+      sub:"A free launcher for the AI tools and workspace I use every day — open any of them instantly from your phone or computer.",
+      visitsLabel:"visits", toolsLabel:"AI tools",
+      sectionLaunch:"Launch", sectionUpdates:"Updates", sectionAbout:"About", sectionSuggest:"Suggestions",
+      suggestPlaceholder:"What should we add next?", suggestBtn:"Send suggestion",
+      suggestSent:"Thanks! Your suggestion was sent.", suggestEmpty:"Write something first.", suggestError:"Could not send it, try again.",
+      suggestLoginRequired:"Log in first to send a suggestion.",
+      descClaude:"Anthropic · writing, research, code", whyClaude:"Best for careful writing, long documents and thinking things through.",
+      descChatGPT:"OpenAI · general assistant", whyChatGPT:"A solid all-rounder for everyday questions and quick tasks.",
+      descGemini:"Google · search-linked assistant", whyGemini:"Handy when you want answers connected to live Google search.",
+      descGrok:"xAI · real-time, X-integrated", whyGrok:"Good for current events and what's trending right now.",
+      descKimi:"Moonshot AI · long-context chat", whyKimi:"Useful for feeding in very long texts or documents at once.",
+      descNotion:"Docs, notes &amp; AI workspace", whyNotion:"Where I keep notes, plans and documents organized.",
+      update1:"Launched Karimi AI Hub with one-tap access to Claude, ChatGPT, Gemini, Grok, Kimi and Notion.",
+      update2:"Added account sign-up/login so the hub works like a real website, plus a short description for each tool.",
+      update3:"Added dark mode, a share button, a visit counter and support for several languages.",
+      aboutRole:"student in the English Literature Department at Badakhshan University.",
+      aboutP2:"I built this page to keep the AI tools I rely on in one place, and to share it with anyone who wants the same shortcut.",
+      aboutP3:"Got feedback, a suggestion, or just want to say hi? Reach me directly:",
+      emailContact:"Email — shahimkarimi33@gmail.com", callContact:"Call / WhatsApp — +93 764 167 947",
+      shareBtnText:"Share this page", logoutBtn:"Log out", footerText:"Made by Shahim Jan Karimi",
+      linkCopied:"Link copied!",
+      errEmailInUse:"This email already has an account — try logging in instead.",
+      errInvalidEmail:"That email address looks invalid.",
+      errWeakPassword:"Password should be at least 6 characters.",
+      errWrongCreds:"Incorrect email or password.",
+      errUnauthorizedDomain:"This website address is not yet authorized — contact the site owner.",
+      errGeneric:"Something went wrong. Please try again.",
+      networkError:"Could not load the login system (network problem).",
+      forgotLink:"Forgot password?",
+      needEmailFirst:"Type your email above first, then tap this again.",
+      resetSent:"Password reset email sent — check your inbox."
+    },
+    fa: {
+      tabLogin:"ورود", tabSignup:"ثبت‌نام",
+      authWelcomeTitle:"خوش آمدید", authWelcomeSub:"برای باز کردن Karimi AI Hub وارد شوید.",
+      authCreateTitle:"ساخت حساب کاربری", authCreateSub:"یک‌بار ثبت‌نام کنید تا دسترسی باز شود.",
+      emailLabel:"ایمیل", passwordLabel:"رمز عبور",
+      loginBtn:"ورود", signupBtn:"ثبت‌نام",
+      loadingText:"در حال بارگذاری…", retryBtn:"تلاش دوباره",
+      eyebrow:"کریمی AI هاب", h1:"همه‌ی دستیارهای هوش مصنوعی، در یک ضربه",
+      sub:"یک راه‌انداز رایگان برای ابزارهای هوش مصنوعی و فضای کاری‌ای که هر روز استفاده می‌کنم — هرکدام را فوراً از گوشی یا کامپیوترت باز کن.",
+      visitsLabel:"بازدید", toolsLabel:"ابزار هوش مصنوعی",
+      sectionLaunch:"راه‌اندازی", sectionUpdates:"تازه‌ها", sectionAbout:"درباره", sectionSuggest:"پیشنهادات",
+      suggestPlaceholder:"چه چیزی رو اضافه کنیم؟", suggestBtn:"ارسال پیشنهاد",
+      suggestSent:"ممنون! پیشنهادت ارسال شد.", suggestEmpty:"اول یک چیزی بنویس.", suggestError:"ارسال نشد، دوباره تلاش کن.",
+      suggestLoginRequired:"اول وارد حساب شو، بعد پیشنهاد بفرست.",
+      descClaude:"Anthropic · نوشتن، پژوهش، کدنویسی", whyClaude:"بهترین گزینه برای نوشتن دقیق، سندهای طولانی و فکر کردن عمیق.",
+      descChatGPT:"OpenAI · دستیار همه‌کاره", whyChatGPT:"یک دستیار قوی برای سوالات روزمره و کارهای سریع.",
+      descGemini:"Google · دستیار متصل به جستجو", whyGemini:"مفید وقتی پاسخ‌ها را می‌خواهی مستقیم از جستجوی گوگل بگیری.",
+      descGrok:"xAI · لحظه‌ای و متصل به X", whyGrok:"مناسب برای اخبار لحظه‌ای و آنچه الان داغ است.",
+      descKimi:"Moonshot AI · گفتگوی متن‌های طولانی", whyKimi:"مفید برای وارد کردن متن‌ها یا سندهای خیلی طولانی یکجا.",
+      descNotion:"سند، یادداشت و فضای کاری هوشمند", whyNotion:"جایی که یادداشت‌ها، برنامه‌ها و سندهایم را منظم نگه می‌دارم.",
+      update1:"راه‌اندازی Karimi AI Hub با دسترسی یک‌ضربه‌ای به Claude، ChatGPT، Gemini، Grok، Kimi و Notion.",
+      update2:"افزودن ثبت‌نام و ورود حساب کاربری تا سایت مثل یک وب‌سایت واقعی کار کند، همراه با توضیح کوتاه برای هر ابزار.",
+      update3:"افزودن حالت تاریک، دکمه‌ی اشتراک‌گذاری، شمارنده‌ی بازدید و پشتیبانی از چند زبان.",
+      aboutRole:"دانشجوی دیپارتمنت ادبیات انگلیسی در دانشگاه بدخشان.",
+      aboutP2:"این صفحه را ساختم تا ابزارهای هوش مصنوعی‌ای که استفاده می‌کنم را یک‌جا داشته باشم و با هرکسی که همین میانبر را می‌خواهد، به اشتراک بگذارم.",
+      aboutP3:"نظر، پیشنهاد داری یا فقط می‌خواهی سلام بدهی؟ مستقیم باهام تماس بگیر:",
+      emailContact:"ایمیل — shahimkarimi33@gmail.com", callContact:"تماس / واتساپ — ۹۳۷۶۴۱۶۷۹۴۷+",
+      shareBtnText:"اشتراک‌گذاری این صفحه", logoutBtn:"خروج", footerText:"ساخته‌ی شاهیم جان کریمی",
+      linkCopied:"لینک کپی شد!",
+      errEmailInUse:"این ایمیل قبلاً حساب دارد — به‌جایش وارد شوید.",
+      errInvalidEmail:"این آدرس ایمیل معتبر به‌نظر نمی‌رسد.",
+      errWeakPassword:"رمز عبور باید حداقل ۶ حرف باشد.",
+      errWrongCreds:"ایمیل یا رمز عبور اشتباه است.",
+      errUnauthorizedDomain:"این آدرس وب‌سایت هنوز مجاز نشده — با مالک سایت تماس بگیرید.",
+      errGeneric:"مشکلی پیش آمد. دوباره تلاش کنید.",
+      networkError:"سیستم ورود بارگذاری نشد (مشکل شبکه).",
+      forgotLink:"رمز عبور را فراموش کرده‌اید؟",
+      needEmailFirst:"اول ایمیلت را بالا بنویس، بعد دوباره روی این بزن.",
+      resetSent:"ایمیل بازنشانی رمز عبور ارسال شد — صندوق ایمیلت را چک کن."
+    },
+    ps: {
+      tabLogin:"ننوتل", tabSignup:"نوم لیکنه",
+      authWelcomeTitle:"بیرته ښه راغلاست", authWelcomeSub:"د Karimi AI Hub د خلاصولو لپاره ننوځئ.",
+      authCreateTitle:"خپل حساب جوړ کړئ", authCreateSub:"یو ځل نوم لیکنه وکړئ.",
+      emailLabel:"بریښنالیک", passwordLabel:"پټنوم",
+      loginBtn:"ننوتل", signupBtn:"نوم لیکنه",
+      loadingText:"بار کېږي…", retryBtn:"بیا هڅه",
+      eyebrow:"کریمي AI هب", h1:"هر هوښیار مرستیال، په یوه ټکي کې",
+      sub:"د هغو AI وسیلو او کاري ځای لپاره وړیا پیل کوونکی چې هره ورځ یې کاروم — هره یوه یې سمدلاسه له خپل ګرځنده تلیفون یا کمپیوټر څخه خلاص کړئ.",
+      visitsLabel:"لیدنې", toolsLabel:"AI وسیلې",
+      sectionLaunch:"پیل کول", sectionUpdates:"تازه خبرونه", sectionAbout:"زما په اړه", sectionSuggest:"وړاندیزونه",
+      suggestPlaceholder:"بل څه دې اضافه کړو؟", suggestBtn:"وړاندیز لیږل",
+      suggestSent:"مننه! ستاسو وړاندیز ولېږل شو.", suggestEmpty:"لومړی یو څه ولیکئ.", suggestError:"ونه لیږل شو، بیا هڅه وکړئ.",
+      suggestLoginRequired:"لومړی ننوځئ، بیا وړاندیز ولېږئ.",
+      descClaude:"Anthropic · لیکنه، څېړنه، کوډ", whyClaude:"د دقیقې لیکنې، اوږدو اسنادو او ژورې فکر کولو لپاره غوره.",
+      descChatGPT:"OpenAI · عمومي مرستیال", whyChatGPT:"د ورځنیو پوښتنو او چټکو کارونو لپاره ښه انتخاب.",
+      descGemini:"Google · د لټون سره تړلی مرستیال", whyGemini:"ګټور کله چې غواړئ ځوابونه له ګوګل لټون سره تړلي وي.",
+      descGrok:"xAI · سمدستي، له X سره تړلی", whyGrok:"د اوسنیو پیښو او هغه څه لپاره ښه چې اوس مهال مشهور دي.",
+      descKimi:"Moonshot AI · اوږد متن چیت", whyKimi:"د ډېرو اوږدو متنونو یا اسنادو لپاره ګټور.",
+      descNotion:"اسناد، یادښتونه او هوښیار کاري ځای", whyNotion:"هغه ځای چېرته چې زما یادښتونه، پلانونه او اسناد منظم دي.",
+      update1:"د Karimi AI Hub پیل سره د Claude، ChatGPT، Gemini، Grok، Kimi او Notion یوه ټکي لاسرسي سره.",
+      update2:"د حساب جوړولو/ننوتلو زیاتول ترڅو دا هب د ریښتینې ویبپاڼې په شان کار وکړي.",
+      update3:"تیاره حالت، د شریکولو تڼۍ، د لیدنو شمېرونکی او د څو ژبو ملاتړ زیات شو.",
+      aboutRole:"د بدخشان پوهنتون، د انګلیسي ادبیاتو څانګې محصل.",
+      aboutP2:"دا پاڼه مې جوړه کړه ترڅو هغه AI وسیلې چې کاروم یوځای ولرم او له هر چا سره یې شریکه کړم.",
+      aboutP3:"نظر، وړاندیز لرئ یا یوازې سلام ووایاست؟ مستقیم ما سره اړیکه ونیسئ:",
+      emailContact:"بریښنالیک — shahimkarimi33@gmail.com", callContact:"زنګ / واټساپ — ۹۳۷۶۴۱۶۷۹۴۷+",
+      shareBtnText:"دا پاڼه شریکه کړئ", logoutBtn:"وتل", footerText:"جوړ شوی د شاهیم جان کریمي لخوا",
+      linkCopied:"لینک کاپي شو!",
+      errEmailInUse:"دا بریښنالیک دمخه حساب لري — پرځای یې ننوځئ.",
+      errInvalidEmail:"دا بریښنالیک سم ندی.",
+      errWeakPassword:"پټنوم باید لږ تر لږه ۶ توري وي.",
+      errWrongCreds:"بریښنالیک یا پټنوم غلط دی.",
+      errUnauthorizedDomain:"دا ویب پته لاهم اجازه نه لري — د سایټ خاوند سره اړیکه ونیسئ.",
+      errGeneric:"یو څه غلط شول. بیا هڅه وکړئ.",
+      networkError:"د ننوتلو سیسټم بار نشو (د شبکې ستونزه).",
+      forgotLink:"پټنوم مو هیر کړی دی؟",
+      needEmailFirst:"لومړی خپل بریښنالیک پورته ولیکئ، بیا یې بیا کلیک وکړئ.",
+      resetSent:"د پټنوم بیا تنظیم بریښنالیک ولېږل شو — خپل بریښنالیک وګورئ."
+    },
+    ar: {
+      tabLogin:"تسجيل الدخول", tabSignup:"إنشاء حساب",
+      authWelcomeTitle:"مرحباً بعودتك", authWelcomeSub:"سجّل الدخول لفتح Karimi AI Hub.",
+      authCreateTitle:"أنشئ حسابك", authCreateSub:"سجّل مرة واحدة لفتح Karimi AI Hub.",
+      emailLabel:"البريد الإلكتروني", passwordLabel:"كلمة المرور",
+      loginBtn:"تسجيل الدخول", signupBtn:"إنشاء حساب",
+      loadingText:"جارٍ التحميل…", retryBtn:"إعادة المحاولة",
+      eyebrow:"كريمي AI هاب", h1:"كل مساعد ذكاء اصطناعي، بضغطة واحدة",
+      sub:"منصة مجانية لفتح أدوات الذكاء الاصطناعي التي أستخدمها يومياً — افتح أياً منها فوراً من هاتفك أو حاسوبك.",
+      visitsLabel:"زيارة", toolsLabel:"أدوات ذكاء اصطناعي",
+      sectionLaunch:"الإطلاق", sectionUpdates:"آخر التحديثات", sectionAbout:"نبذة", sectionSuggest:"اقتراحات",
+      suggestPlaceholder:"ما الذي يجب أن نضيفه؟", suggestBtn:"إرسال اقتراح",
+      suggestSent:"شكراً! تم إرسال اقتراحك.", suggestEmpty:"اكتب شيئاً أولاً.", suggestError:"تعذّر الإرسال، حاول مرة أخرى.",
+      suggestLoginRequired:"سجّل الدخول أولاً لإرسال اقتراح.",
+      descClaude:"Anthropic · كتابة وبحث وبرمجة", whyClaude:"الأفضل للكتابة الدقيقة والمستندات الطويلة والتفكير المتعمق.",
+      descChatGPT:"OpenAI · مساعد عام", whyChatGPT:"خيار قوي للأسئلة اليومية والمهام السريعة.",
+      descGemini:"Google · مساعد متصل بالبحث", whyGemini:"مفيد عندما تريد إجابات مرتبطة ببحث جوجل المباشر.",
+      descGrok:"xAI · لحظي ومتصل بـ X", whyGrok:"جيد للأحداث الجارية وما هو رائج الآن.",
+      descKimi:"Moonshot AI · محادثة بنصوص طويلة", whyKimi:"مفيد لإدخال نصوص أو مستندات طويلة جداً دفعة واحدة.",
+      descNotion:"مستندات وملاحظات ومساحة عمل ذكية", whyNotion:"حيث أحتفظ بملاحظاتي وخططي ومستنداتي منظمة.",
+      update1:"إطلاق Karimi AI Hub مع وصول بضغطة واحدة إلى Claude وChatGPT وGemini وGrok وKimi وNotion.",
+      update2:"إضافة تسجيل الدخول/إنشاء حساب ليعمل الموقع كموقع حقيقي، مع وصف مختصر لكل أداة.",
+      update3:"إضافة الوضع الداكن وزر المشاركة وعدّاد الزيارات ودعم عدة لغات.",
+      aboutRole:"طالب في قسم الأدب الإنجليزي بجامعة بدخشان.",
+      aboutP2:"صممت هذه الصفحة لتجميع أدوات الذكاء الاصطناعي التي أعتمد عليها في مكان واحد ومشاركتها مع أي شخص يريد نفس الاختصار.",
+      aboutP3:"لديك ملاحظة أو اقتراح أو تريد فقط أن تقول مرحباً؟ تواصل معي مباشرة:",
+      emailContact:"البريد الإلكتروني — shahimkarimi33@gmail.com", callContact:"اتصال / واتساب — ‎+93 764 167 947",
+      shareBtnText:"شارك هذه الصفحة", logoutBtn:"تسجيل الخروج", footerText:"صُنع بواسطة شاهيم جان كريمي",
+      linkCopied:"تم نسخ الرابط!",
+      errEmailInUse:"هذا البريد الإلكتروني لديه حساب بالفعل — حاول تسجيل الدخول بدلاً من ذلك.",
+      errInvalidEmail:"هذا البريد الإلكتروني غير صالح.",
+      errWeakPassword:"يجب أن تكون كلمة المرور 6 أحرف على الأقل.",
+      errWrongCreds:"البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+      errUnauthorizedDomain:"عنوان هذا الموقع غير مصرّح به بعد — تواصل مع مالك الموقع.",
+      errGeneric:"حدث خطأ ما. حاول مرة أخرى.",
+      networkError:"تعذّر تحميل نظام تسجيل الدخول (مشكلة في الشبكة).",
+      forgotLink:"نسيت كلمة المرور؟",
+      needEmailFirst:"اكتب بريدك الإلكتروني أعلاه أولاً، ثم اضغط هنا مرة أخرى.",
+      resetSent:"تم إرسال بريد إعادة تعيين كلمة المرور — تحقق من بريدك الوارد."
+    }
+  };
+
+  let currentLang = 'en';
+  try{
+    const savedLang = localStorage.getItem('kaih-lang');
+    if(savedLang && I18N[savedLang]) currentLang = savedLang;
+  }catch(e){}
+
+  function applyLang(lang){
+    if(!I18N[lang]) lang = 'en';
+    currentLang = lang;
+    const dict = I18N[lang];
+    document.documentElement.setAttribute('lang', lang);
+    document.documentElement.setAttribute('dir', LANGS[lang].dir);
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      const key = el.getAttribute('data-i18n');
+      if(dict[key] !== undefined) el.innerHTML = dict[key];
+    });
+    document.querySelectorAll('[data-i18n-placeholder]').forEach(function(el){
+      const key = el.getAttribute('data-i18n-placeholder');
+      if(dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
+    });
+    // keep submit button text in sync with current mode
+    if(typeof mode !== 'undefined'){
+      authSubmit.textContent = mode === 'login' ? dict.loginBtn : dict.signupBtn;
+      authTitle.textContent = mode === 'login' ? dict.authWelcomeTitle : dict.authCreateTitle;
+      authSub.textContent = mode === 'login' ? dict.authWelcomeSub : dict.authCreateSub;
+    }
+    try{ localStorage.setItem('kaih-lang', lang); }catch(e){}
+    renderLangMenu();
+  }
+
+  function renderLangMenu(){
+    langMenu.innerHTML = '';
+    Object.keys(LANGS).forEach(function(code){
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'lang-option' + (code === currentLang ? ' active' : '');
+      btn.textContent = LANGS[code].label;
+      btn.addEventListener('click', function(){
+        applyLang(code);
+        langMenu.hidden = true;
+      });
+      langMenu.appendChild(btn);
+    });
+  }
+
+  const authGate = document.getElementById('authGate');
+  const authCloseBtn = document.getElementById('authCloseBtn');
+  const accountBtn = document.getElementById('accountBtn');
+  const signoutRow = document.getElementById('signoutRow');
+  const app = document.getElementById('app');
+  const tabLogin = document.getElementById('tabLogin');
+  const tabSignup = document.getElementById('tabSignup');
+  const authTitle = document.getElementById('authTitle');
+  const authSub = document.getElementById('authSub');
+  const authSubmit = document.getElementById('authSubmit');
+  const authForm = document.getElementById('authForm');
+  const authError = document.getElementById('authError');
+  const authEmail = document.getElementById('authEmail');
+  const authPassword = document.getElementById('authPassword');
+  const userEmail = document.getElementById('userEmail');
+  const signOutBtn = document.getElementById('signOutBtn');
+  const themeBtn = document.getElementById('themeBtn');
+  const shareBtn = document.getElementById('shareBtn');
+  const shareIconBtn = document.getElementById('shareIconBtn');
+  const toast = document.getElementById('toast');
+  const visitCount = document.getElementById('visitCount');
+  const langBtn = document.getElementById('langBtn');
+  const authLangBtn = document.getElementById('authLangBtn');
+  const langMenu = document.getElementById('langMenu');
+  const forgotBtn = document.getElementById('forgotBtn');
+  const suggestText = document.getElementById('suggestText');
+  const suggestBtn = document.getElementById('suggestBtn');
+  const suggestStatus = document.getElementById('suggestStatus');
+
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(()=> toast.classList.remove('show'), 1800);
+  }
+
+  langBtn.addEventListener('click', function(){ langMenu.hidden = !langMenu.hidden; });
+  authLangBtn.addEventListener('click', function(){ langMenu.hidden = !langMenu.hidden; });
+  document.addEventListener('click', function(e){
+    if(!langMenu.hidden && !langMenu.contains(e.target) && e.target !== langBtn && e.target !== authLangBtn){
+      langMenu.hidden = true;
+    }
   });
-}
-function closeMenus(){document.getElementById('langMenu').hidden=true;document.getElementById('profileMenu').hidden=true;}
-document.getElementById('langBtn').onclick=e=>{e.stopPropagation();const m=document.getElementById('langMenu');const p=m.hidden;m.hidden=!p;document.getElementById('profileMenu').hidden=true;};
-document.addEventListener('click',closeMenus);
 
-const savedTheme=localStorage.getItem('kai_theme'); if(savedTheme)document.documentElement.setAttribute('data-theme',savedTheme);
-document.getElementById('themeBtn').onclick=()=>{
-  const cur=document.documentElement.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
-  const next=cur==='dark'?'light':'dark'; document.documentElement.setAttribute('data-theme',next); localStorage.setItem('kai_theme',next);
-};
+  applyLang(currentLang);
 
-function toast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),2600);}
+  accountBtn.addEventListener('click', function(){ authGate.hidden = false; });
+  authCloseBtn.addEventListener('click', function(){ authGate.hidden = true; });
 
-/* visit counter (per-device, no external service) */
-try{const n=parseInt(localStorage.getItem('kai_visits')||'0',10)+1;localStorage.setItem('kai_visits',n);document.getElementById('visitCount').textContent=n;}catch(e){document.getElementById('visitCount').textContent='1';}
+  // --- theme toggle ---
+  try{
+    const saved = localStorage.getItem('kaih-theme');
+    if(saved) document.documentElement.setAttribute('data-theme', saved);
+  }catch(e){}
+  themeBtn.addEventListener('click', function(){
+    const current = document.documentElement.getAttribute('data-theme');
+    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+    let next;
+    if(!current) next = prefersDark ? 'light' : 'dark';
+    else if(current === 'dark') next = 'light';
+    else next = 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try{ localStorage.setItem('kaih-theme', next); }catch(e){}
+  });
 
-/* share */
-async function sharePage(){
-  const url=location.href, title='Karimi AI Hub';
-  if(navigator.share){try{await navigator.share({title,url});return;}catch(e){}}
-  try{await navigator.clipboard.writeText(url);toast(t('linkCopied'));}catch(e){toast(url);}
-}
-document.getElementById('shareBtn').onclick=sharePage;
-document.getElementById('shareIconBtn').onclick=sharePage;
+  // --- share ---
+  function doShare(){
+    const shareData = { title: 'Karimi AI Hub', text: 'Every AI assistant, one tap away.', url: location.href };
+    if(navigator.share){
+      navigator.share(shareData).catch(function(){});
+    } else if(navigator.clipboard){
+      navigator.clipboard.writeText(location.href).then(function(){
+        showToast(I18N[currentLang].linkCopied);
+      }).catch(function(){
+        showToast(location.href);
+      });
+    } else {
+      showToast(location.href);
+    }
+  }
+  shareBtn.addEventListener('click', doShare);
+  shareIconBtn.addEventListener('click', doShare);
 
-/* auth modal (optional) */
-const modal=document.getElementById('authModal');
-let mode='login';
-function setMode(m){mode=m;document.getElementById('tabLogin').classList.toggle('active',m==='login');document.getElementById('tabSignup').classList.toggle('active',m==='signup');document.getElementById('authTitle').textContent=t(m==='login'?'authWelcomeTitle':'authCreateTitle');document.getElementById('authSub').textContent=t(m==='login'?'authWelcomeSub':'authCreateSub');document.getElementById('authSubmit').textContent=t(m==='login'?'loginBtn':'signupBtn');document.getElementById('authPassword').autocomplete=m==='login'?'current-password':'new-password';document.getElementById('authError').textContent='';}
-document.getElementById('tabLogin').onclick=()=>setMode('login');
-document.getElementById('tabSignup').onclick=()=>setMode('signup');
-function openModal(){if(!AUTH_ENABLED){toast(t('authDisabled'));return;}modal.hidden=false;setMode('login');}
-document.getElementById('authClose').onclick=()=>modal.hidden=true;
-modal.addEventListener('click',e=>{if(e.target===modal)modal.hidden=true;});
+  // --- visit counter (best effort, fails silently) ---
+  fetch('https://api.countapi.xyz/hit/karimi-ai-hub-shahim/visits')
+    .then(function(r){ return r.json(); })
+    .then(function(data){ visitCount.textContent = data.value; })
+    .catch(function(){ visitCount.parentElement.hidden = true; });
 
-function errKey(code){const map={'auth/email-already-in-use':'errEmailInUse','auth/invalid-email':'errInvalidEmail','auth/weak-password':'errWeakPassword','auth/user-not-found':'errWrongCreds','auth/wrong-password':'errWrongCreds','auth/invalid-credential':'errWrongCreds','auth/unauthorized-domain':'errUnauthorizedDomain','auth/network-request-failed':'errGeneric'};return map[code]||'errGeneric';}
-document.getElementById('authForm').addEventListener('submit',e=>{
-  e.preventDefault(); const err=document.getElementById('authError');err.className='auth-error';
-  if(!auth){err.textContent=t('authDisabled');return;}
-  const email=document.getElementById('authEmail').value.trim(), pw=document.getElementById('authPassword').value;
-  const p=mode==='login'?auth.signInWithEmailAndPassword(email,pw):auth.createUserWithEmailAndPassword(email,pw);
-  p.then(()=>{modal.hidden=true;renderAuth();toast(t('authWelcomeTitle'));}).catch(ex=>{err.textContent=t(errKey(ex.code));});
-});
-document.getElementById('forgotBtn').onclick=()=>{
-  if(!auth){toast(t('authDisabled'));return;}
-  const email=document.getElementById('authEmail').value.trim(), err=document.getElementById('authError');err.className='auth-error';
-  if(!email){err.textContent=t('needEmailFirst');return;}
-  auth.sendPasswordResetEmail(email).then(()=>{err.className='auth-error success';err.textContent=t('resetSent');}).catch(ex=>{err.textContent=t(errKey(ex.code));});
-};
+  if (typeof firebase === 'undefined') {
+    accountBtn.hidden = true;
+  } else {
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
 
-function renderAuth(){
-  const btn=document.getElementById('profileBtn'), menu=document.getElementById('profileMenu'), emailEl=document.getElementById('profileEmail');
-  const user=auth&&auth.currentUser;
-  if(user){btn.textContent=(user.email||'U').slice(0,1).toUpperCase();emailEl.textContent=user.email;emailEl.style.display='block';}
-  else{btn.textContent='👤';emailEl.style.display='none';}
-}
-document.getElementById('profileBtn').onclick=e=>{
-  e.stopPropagation();
-  const user=auth&&auth.currentUser;
-  if(user){const m=document.getElementById('profileMenu');m.hidden=!m.hidden;document.getElementById('langMenu').hidden=true;}
-  else openModal();
-};
-document.getElementById('signOutBtn').onclick=()=>{if(auth)auth.signOut().then(()=>{renderAuth();closeMenus();});};
-if(auth){auth.onAuthStateChanged(()=>renderAuth());}
-renderAuth();
+    suggestBtn.addEventListener('click', function(){
+      const dict = I18N[currentLang];
+      const text = suggestText.value.trim();
+      suggestStatus.classList.remove('success','error');
+      if(!auth.currentUser){
+        suggestStatus.classList.add('error');
+        suggestStatus.textContent = dict.suggestLoginRequired;
+        authGate.hidden = false;
+        return;
+      }
+      if(!text){
+        suggestStatus.classList.add('error');
+        suggestStatus.textContent = dict.suggestEmpty;
+        return;
+      }
+      const user = auth.currentUser;
+      suggestBtn.disabled = true;
+      db.collection('suggestions').add({
+        text: text,
+        email: user ? user.email : null,
+        createdAt: firebase.firestore.FieldValue.serverTimestamp()
+      }).then(function(){
+        suggestText.value = '';
+        suggestStatus.classList.add('success');
+        suggestStatus.textContent = dict.suggestSent;
+      }).catch(function(){
+        suggestStatus.classList.add('error');
+        suggestStatus.textContent = dict.suggestError;
+      }).finally(function(){
+        suggestBtn.disabled = false;
+      });
+    });
 
-/* suggestions: firestore if logged in, else mailto */
-document.getElementById('suggestEmail').onclick=()=>{
-  const txt=document.getElementById('suggestText').value.trim();
-  const body=encodeURIComponent(txt||'');
-  location.href='mailto:shahimkarimi33@gmail.com?subject='+encodeURIComponent('Karimi AI Hub suggestion')+'&body='+body;
-};
-document.getElementById('suggestSend').onclick=()=>{
-  const txt=document.getElementById('suggestText').value.trim();
-  const hint=document.getElementById('suggestHint');
-  if(!txt){hint.textContent=t('suggestPh');return;}
-  const user=auth&&auth.currentUser;
-  if(user&&db){
-    db.collection('suggestions').add({text:txt,email:user.email,lang:lang,at:firebase.firestore.FieldValue.serverTimestamp()})
-      .then(()=>{hint.textContent=t('suggestThanks');document.getElementById('suggestText').value='';})
-      .catch(()=>{hint.textContent=t('genericFail');});
-  }else if(!AUTH_ENABLED||!user){
-    hint.textContent=t('suggestLoginFirst');
-    document.getElementById('suggestEmail').click();
-  }else{hint.textContent=t('genericFail');}
-};
+    var mode = 'login';
+    function setMode(next){
+      mode = next;
+      authError.textContent = '';
+      const dict = I18N[currentLang];
+      authError.classList.remove('success');
+      if(mode === 'login'){
+        tabLogin.classList.add('active');
+        tabSignup.classList.remove('active');
+        authTitle.textContent = dict.authWelcomeTitle;
+        authSub.textContent = dict.authWelcomeSub;
+        authSubmit.textContent = dict.loginBtn;
+        authPassword.setAttribute('autocomplete','current-password');
+        forgotBtn.hidden = false;
+      } else {
+        tabSignup.classList.add('active');
+        tabLogin.classList.remove('active');
+        authTitle.textContent = dict.authCreateTitle;
+        authSub.textContent = dict.authCreateSub;
+        authSubmit.textContent = dict.signupBtn;
+        authPassword.setAttribute('autocomplete','new-password');
+        forgotBtn.hidden = true;
+      }
+    }
+    tabLogin.addEventListener('click', ()=> setMode('login'));
+    tabSignup.addEventListener('click', ()=> setMode('signup'));
+    setMode('login');
 
-applyLang();
+    forgotBtn.addEventListener('click', function(){
+      const dict = I18N[currentLang];
+      const email = authEmail.value.trim();
+      if(!email){
+        authError.classList.remove('success');
+        authError.textContent = dict.needEmailFirst;
+        return;
+      }
+      auth.sendPasswordResetEmail(email).then(function(){
+        authError.classList.add('success');
+        authError.textContent = dict.resetSent;
+      }).catch(function(err){
+        authError.classList.remove('success');
+        authError.textContent = friendlyError(err.code);
+      });
+    });
+
+    authForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      authError.textContent = '';
+      authSubmit.disabled = true;
+      const email = authEmail.value.trim();
+      const pass = authPassword.value;
+      const action = mode === 'login'
+        ? auth.signInWithEmailAndPassword(email, pass)
+        : auth.createUserWithEmailAndPassword(email, pass);
+      action.catch(function(err){
+        authError.textContent = friendlyError(err.code);
+      }).finally(function(){
+        authSubmit.disabled = false;
+      });
+    });
+
+    function friendlyError(code){
+      const dict = I18N[currentLang];
+      switch(code){
+        case 'auth/email-already-in-use': return dict.errEmailInUse;
+        case 'auth/invalid-email': return dict.errInvalidEmail;
+        case 'auth/weak-password': return dict.errWeakPassword;
+        case 'auth/user-not-found':
+        case 'auth/wrong-password':
+        case 'auth/invalid-credential': return dict.errWrongCreds;
+        case 'auth/unauthorized-domain': return dict.errUnauthorizedDomain;
+        default: return dict.errGeneric;
+      }
+    }
+
+    signOutBtn.addEventListener('click', function(){
+      auth.signOut();
+    });
+
+    auth.onAuthStateChanged(function(user){
+      if(user){
+        authGate.hidden = true;
+        accountBtn.hidden = true;
+        signoutRow.hidden = false;
+        userEmail.textContent = user.email;
+      } else {
+        accountBtn.hidden = false;
+        signoutRow.hidden = true;
+      }
+    });
+  }
 </script>
 </body>
 </html>
