@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shahimkarimi33-source.github.io/sitemap.xml
+Sitemap: https://karimiaihub.me/sitemap.xml
